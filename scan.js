@@ -18,7 +18,7 @@ export function scan(place) {
   const V = penombre(place), oeil = new THREE.PerspectiveCamera(), monde = new THREE.Scene(), r = alea(SEED * 41);
   const uni = { uVent: uniformes.uVent, uTemps: uniformes.uTemps, jour: { value: 1 }, pose: { value: 1 }, haut: { value: 1 } };
   const P = [], C = [], G = [], LP = [], LC = [];
-  let chene = null, pret = false;
+  let chene = null, pret = false, devant = null;
 
   const releve = new THREE.ShaderMaterial({ // la profondeur, codée sur trois octets
     uniforms: { t: { value: null }, np: { value: new THREE.Vector2() } }, depthTest: false, depthWrite: false, blending: THREE.NoBlending,
@@ -42,6 +42,10 @@ export function scan(place) {
     prof.depthTexture.dispose(); prof.dispose(); photo.dispose(); lu.dispose();
 
     const z = (i) => (o[i * 4 + 3] ? (o[i * 4] / 255 + o[i * 4 + 1] / 65025 + o[i * 4 + 2] / 16581375) * 128 : 1e3), th = Math.tan(cam.fov * Math.PI / 360), p = new THREE.Vector3(), vu = new THREE.Vector3();
+    if (seule) devant = (q) => { // ce que l'objectif final voit à cet endroit : un point caché derrière, ou sous le bord du terrain, n'est pas gardé
+      vu.copy(q).applyMatrix4(cam.matrixWorldInverse); const g = -vu.z, a = Math.floor((vu.x / (g * th * cam.aspect) + 1) / 2 * l), b = Math.floor((vu.y / (g * th) + 1) / 2 * h);
+      return a >= 0 && b >= 0 && a < l && b < h && g < z(b * l + a) + 1.2;
+    };
     for (let y = 1; y < h - 1; y++) for (let x = 1; x < l - 1; x++) {
       const i = y * l + x, d = z(i); if (d > 900) continue;
       const u = (x + 0.5) / l * 2 - 1, v = (y + 0.5) / h * 2 - 1;
@@ -52,6 +56,7 @@ export function scan(place) {
       if (centre && (p.y < 0.08 || (p.y < 0.7 && Math.abs(p.x - centre.x) > 1.5))) continue; // ni feuilles tombées, ni racines vues à travers le sol
       const jourF = centre ? Math.pow(borne(m / 0.13), 1.3) : 0; // le relief des feuilles, tel que la photo l'a vu
       const butte = centre ? 0 : doux((loin - 19) / 3) * (1 - doux((Math.abs(p.x - chene.position.x) - 7.5) / 3.5)) * (1 - chaud); // la colline qui porte le chêne : aussi noire que lui
+      if (!centre && !seule && !devant(p)) continue;
       const lien = centre ? 0 : doux((loin - 9.5) / 6) * (1 - doux((Math.abs(p.x - chene.position.x) - 5) / 6)) * (1 - chaud); // la pente de devant s'assombrit vers elle, pour qu'elle ne paraisse pas découpée
       const chance = centre ? 0.96 - 0.72 * jourF + 0.3 * arete : mix(0.30 + 0.34 * amas + 0.4 * arete, 0.46 + 0.50 * amas, chaud) * Math.pow(doux((loin - 5.2) / 7), 1.2) * doux((vu.copy(p).project(oeil).y + 0.88) / 0.34); // vers le bas, le relevé s'éclaircit et laisse la page à la légende
       if (r() > (seule ? butte * (0.92 - 0.30 * Math.pow(borne(m / 0.16), 1.3)) * doux((vu.copy(p).project(oeil).y + 0.80) / 0.3) : mix(chance, 0.95, 0.85 * lien * doux((vu.copy(p).project(oeil).y + 0.80) / 0.45)) * garde * (1 - butte))) continue; // la colline a son relevé à elle, de face : rien de caché ne ressort
@@ -83,7 +88,7 @@ export function scan(place) {
           vec4 v = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * v;
           float R = ${NUAGE.taille} * aG.x * haut * projectionMatrix[1][1] * 0.5 / pow(-v.z / 32.0, 0.35) / 32.0;
           vR = clamp(R, 0.55, 5.0); vA = min(1.0, (R * R) / (vR * vR)) * k; vT = aTon * mix(1.0, jour, aG.y); gl_PointSize = 2.0 * vR + 1.5;
-          float b = (1.0 - abs(gl_Position.x / gl_Position.w)) / 0.13; if (fract(aG.z * 37.0) > 0.04 + b) vA = 0.0;       // sans cadre, les bords se dispersent au lieu d'être coupés net
+          float b = (1.0 - abs(gl_Position.x / gl_Position.w)) / 0.13; if (aG.w < 0.5) b = min(b, (1.0 - gl_Position.y / gl_Position.w) / 0.22); if (fract(aG.z * 37.0) > 0.04 + b) vA = 0.0;       // sans cadre, les bords se dispersent au lieu d'être coupés net
         }`,
       fragmentShader: `varying vec3 vT; varying float vA, vR;
         void main() { float d = length(gl_PointCoord - 0.5) * (2.0 * vR + 1.5), a = clamp(vR + 0.5 - d, 0.0, 1.0) * vA; if (a < 0.02) discard; gl_FragColor = vec4(vT * a, a); }` }));
@@ -107,7 +112,8 @@ export function scan(place) {
         soleil.intensity = V.SOLEIL; V.lever(soleil, 1); uniformes.uEntree.value = 1; uniformes.uVent.value = 0;
         V.cadrer(oeil, 1, place.largeur, place.hauteur, 1, V.champ(place.largeur, place.hauteur)); oeil.updateMatrixWorld(); oeil.matrixWorldInverse.copy(oeil.matrixWorld).invert();
         const reste = scene.children.filter((o) => o.isGroup && o !== chene), pied = new THREE.Vector3(chene.position.x, 4.5, 0);
-        V.decor[0].visible = chene.visible = false; PRISES.forEach((q, n) => relever(rendu, scene, q, NUAGE.gardes[n], NUAGE.sol)); V.decor[2].visible = false; relever(rendu, scene, [0, 0, 0], 0.5, NUAGE.butte, null, true); V.decor[2].visible = true;
+        V.decor[0].visible = chene.visible = false; V.decor[2].visible = false; relever(rendu, scene, [0, 0, 0], 0.5, NUAGE.butte, null, true); V.decor[2].visible = true;
+        PRISES.forEach((q, n) => relever(rendu, scene, q, NUAGE.gardes[n], NUAGE.sol));
         chene.visible = true; for (const o of reste) o.visible = false;
         TOURS.forEach((q, n) => relever(rendu, scene, q, NUAGE.gardes[n], NUAGE.chene, pied));
         for (const o of reste) o.visible = true;
