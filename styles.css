@@ -39,6 +39,8 @@ button { font: inherit; color: inherit; }
 /* Le cadre : ciel et prairie dedans, la couronne passe au-dessus */
 .cadre { --depasse: var(--debord); position: relative; height: calc(var(--cadre) + var(--debord) - var(--depasse)); margin: calc(var(--depasse) + var(--space-xl)) var(--marge) 0; background: var(--color-ciel); }
 [data-variante="penombre"] .cadre { --depasse: calc(var(--debord) + 0.263 * var(--cadre)); background: var(--color-nuit); } /* le haut du cadre coupe le ciel à mi-couronne */
+[data-matiere="scan"] .cadre { background: transparent; } /* nuage de points posé sur la page : ni panneau ni cadre, la légende passe en noir */
+[data-matiere="scan"] :is(.lieu, .passer) { color: var(--color-ink); }
 .scene { position: absolute; inset: calc(-1 * var(--depasse)) 0 0; }
 .scene canvas, .scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .lieu { position: absolute; z-index: var(--z-texte); inset: auto 0 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-md); padding: 0 var(--space-md) var(--space-md); color: var(--color-on-scene); font: 400 var(--text-sm)/1.126 var(--font-serif); font-variant-numeric: tabular-nums; }

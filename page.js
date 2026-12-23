@@ -75,7 +75,7 @@ form.addEventListener('submit', (e) => {
 // --- L'arbre ---
 const cadre = document.getElementById('cadre'), toile = document.getElementById('scene');
 try {
-  const { creerArbre } = await import('./arbre.js'), variante = racine.dataset.variante === 'penombre' ? (await import('./penombre.js')).penombre : null;
+  const { creerArbre } = await import('./arbre.js'), variante = racine.dataset.matiere === 'scan' ? (await import('./scan.js')).scan : racine.dataset.variante === 'penombre' ? (await import('./penombre.js')).penombre : null;
   if (scrollY > 40) racine.classList.remove('ouverture'); // page rechargée plus bas : on ne ramène pas le lecteur en haut
   const film = racine.classList.contains('ouverture'), gestes = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
   const sauter = () => { racine.classList.add('passe'); arbre.passer(); };
@@ -102,7 +102,7 @@ try {
   console.warn('Scène 3D indisponible', err);
   racine.classList.remove('ouverture');
   const img = new Image();
-  img.src = racine.dataset.variante === 'penombre' ? 'assets/penombre.webp' : 'assets/arbre.webp'; img.alt = toile.getAttribute('aria-label');
+  img.src = 'assets/' + (racine.dataset.matiere === 'scan' ? 'nuage' : racine.dataset.variante === 'penombre' ? 'penombre' : 'arbre') + '.webp'; img.alt = toile.getAttribute('aria-label');
   img.dataset.frLabel = toile.dataset.frLabel; img.dataset.enLabel = toile.dataset.enLabel;
   toile.replaceWith(img);
 }

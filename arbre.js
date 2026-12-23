@@ -929,8 +929,8 @@ export function creerArbre(canvas, { calme = false, cadre = null, ouverture = nu
       camera.setViewOffset(L, H, x0 - x, y + H - y0 - h, l, h); // la fraction de pixel que la fenêtre de rendu ne sait pas suivre
       V.border((y + hCadre - y0) / h, h * px);
       rendu.setViewport(x0, y0, l, h); rendu.setScissorTest(true); rendu.setScissor(x0, y0, l, h);
-      rendu.setClearAlpha(0); rendu.render(scene, camera);
-      avantPlan.rendre(scene, camera, 1, H / L);
+      if (V.peindre) V.peindre(rendu, scene, camera, soleil); // la variante rend elle-même son image
+      else { rendu.setClearAlpha(0); rendu.render(scene, camera); avantPlan.rendre(scene, camera, 1, H / L); }
       rendu.setScissorTest(false);
       grainer(calme ? 0 : t, expo);
       if (actif && visible) id = requestAnimationFrame(image);
