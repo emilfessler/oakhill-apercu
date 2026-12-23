@@ -1,8 +1,8 @@
-// Essai « scan » : la v2 (penombre.js) relevée en nuage de points. S'ouvre avec ?variante=penombre&matiere=scan
+// Essai « scan » : la scène de vent.js relevée en nuage de points. S'ouvre avec ?variante=penombre&matiere=scan
 // La scène est photographiée sous plusieurs angles ; chaque photo donne la profondeur et la couleur de points placés dans l'espace.
 // Tout est posé sur le blanc de la page : le chêne et l'ombre en encre noire, le soleil seul en couleur. Des fils très fins partent de certains points.
 import { outils } from './arbre.js';
-import { penombre } from './penombre.js';
+import { vent } from './vent.js';
 
 const { THREE, SEED, alea, mix, borne, doux, uniformes } = outils;
 
@@ -15,7 +15,7 @@ const NUAGE = {
 };
 
 export function scan(place) {
-  const V = penombre(place), oeil = new THREE.PerspectiveCamera(), monde = new THREE.Scene(), r = alea(SEED * 41);
+  const V = vent(place), oeil = new THREE.PerspectiveCamera(), monde = new THREE.Scene(), r = alea(SEED * 41);
   const uni = { uVent: uniformes.uVent, uTemps: uniformes.uTemps, jour: { value: 1 }, pose: { value: 1 }, haut: { value: 1 } };
   const P = [], C = [], G = [], LP = [], LC = [];
   let chene = null, pret = false, devant = null;

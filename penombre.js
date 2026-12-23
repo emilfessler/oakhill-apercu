@@ -27,9 +27,7 @@ function eclairage(kx) {
     float bord = d + 0.42 * max(x, 0.0) + 0.55 * sin(x * 0.8 + 0.6) + 0.25 * sin(x * 2.3);
     float pres = smoothstep(8.2, 10.4, bord);                                                       // devant, le papier reste charbon
     float nuage = smoothstep(-0.42, 0.18, sin(x * 0.42 - 0.30 + 0.6 * sin(d * 0.5)) + 0.45 * sin(d * 0.72 - x * 0.35 + 0.6)); // des trouées de lumière, au bord franc
-    float fil = d - 0.10 * x + 0.35 * sin(x * 0.55 + d * 0.8);                                      // le soleil passe entre des nuages étirés : de longues traînées douces, dans le sens du vent
-    float train = 0.5 + 0.28 * sin(fil * 2.9 + 0.5 * sin(x * 0.45)) + 0.22 * sin(fil * 6.7 - x * 0.22 + 1.7);
-    return vec3(1.0, 0.20, 0.008) * loin * pres * nuage * mix(0.14, 1.25, smoothstep(0.16, 0.74, train));
+    return vec3(1.0, 0.20, 0.008) * loin * pres * nuage;
   }
   vec3 chromieDuLevant(vec3 versVue, float force) { // corail en bas des versants, orange vif, or sur la crête ; à gauche, la crête vire au lilas
     vec3 p = lieuDuPli(versVue); float d = ${PLAN.distance.toFixed(1)} - p.z, x = p.x / ${kx.toFixed(3)};
@@ -41,10 +39,6 @@ function eclairage(kx) {
 ` + C.lights_pars_begin.slice(j);
   C.lights_fragment_end = C.lights_fragment_end.replace('smoothstep(0.03, 0.15, q)', 'smoothstep(0.0, 0.05, q)').replace('min(q * 1.35, 1.15)', 'min(pow(q, 0.62) * 1.12, 1.15)');
 }
-
-// La même tache de lumière, vue du semis : l'herbe couchée est plus sombre là où le soleil n'arrive pas.
-const eclaire = (x, d) => (1 - doux((d + 0.10 * Math.abs(x) - 13.5) / 4.5)) * doux((d + 0.42 * Math.max(x, 0) + 0.55 * Math.sin(x * 0.8 + 0.6) - 8.0) / 2)
-  * doux((Math.sin(x * 0.42 - 0.30 + 0.6 * Math.sin(d * 0.5)) + 0.45 * Math.sin(d * 0.72 - x * 0.35 + 0.6) + 0.5) / 0.7);
 
 // --- Relief : un vallon ouvert vers la crête où se tient le chêne ---
 function relief(kx) {
@@ -109,56 +103,6 @@ function epis(sol, kx, petit) {
   return m;
 }
 
-// --- Herbe couchée : de longs brins que le vent peigne de côté, à même le versant ---
-// Chaque brin est une lame pliée posée sur le terrain : elle suit la pente, se soulève un peu, puis retombe.
-const VENT = { brins: 92000, long: [0.45, 1.75], large: [0.009, 0.024], fins: 0.30, leve: [0.03, 0.26], net: 10.4 }; // fins : part de brins clairs ; net : plus près que cette distance, l'herbe passe dans le flou de l'objectif
-function couchee(sol, kx, k, lg, pres = false) { // pres : l'herbe proche, hors de la zone nette
-  const r = alea(SEED * (pres ? 89 : 83)), pos = [], col = [], cote = [];
-  const N = 7, ventre = (t) => Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 0.7);
-  for (let i = 0; i < N; i++) for (const sg of [-1, 1]) { // deux pans, un pli au milieu
-    const a = i / N, b = (i + 1) / N, wa = i ? ventre(a) : 0, wb = i < N - 1 ? ventre(b) : 0;
-    const P = [[a, 0], [b, 0], [b, sg * wb], [a, 0], [b, sg * wb], [a, sg * wa]]; if (sg < 0) { P.reverse(); }
-    for (const [t, w] of P) { pos.push(t, w * 0.5, 0); cote.push(sg); const c = (sg > 0 ? 1 : 0.74) * mix(0.62, 1, Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.1))); col.push(c, c, c); }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('aCote', new THREE.Float32BufferAttribute(cote, 1));
-  const nb = Math.round(VENT.brins * k * (pres ? 0.15 : 1)), M = new Float32Array(nb * 16), T = new Float32Array(nb * 3), F = new Float32Array(nb * 4), G = new Float32Array(nb * 4);
-  for (let i = 0; i < nb; i++) {
-    const d = pres ? 6.8 + (VENT.net - 6.8) * r() : 8.4 + 11 * Math.pow(r(), 0.9), x = (r() - 0.5) * 2 * (d * 0.80 + 3) * (kx < 1 ? 0.62 : 1), z = PLAN.distance - d;
-    const fin = r() < VENT.fins, l = mix(VENT.long[0], VENT.long[1], Math.pow(r(), pres ? 0.8 : 1.5)) * (kx < 1 ? 0.75 : 1) * (pres ? 1.35 : 1);
-    const cap = 0.26 * Math.sin(x * 0.55 + d * 0.8) + 0.16 * Math.sin(d * 1.7 - x * 0.3) + (r() - 0.5) * 0.30; // le vent ondule en suivant le relief
-    const dx = l * Math.cos(cap), dz = l * Math.sin(cap), y = sol(x, z), ym = sol(x + dx / 2, z + dz / 2) - y, y1 = sol(x + dx, z + dz) - y;
-    M.set([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y - 0.02, z, 1], i * 16);
-    F.set([dx, dz, ym, y1], i * 4);
-    G.set([mix(VENT.leve[0], VENT.leve[1], Math.pow(r(), 1.6)) * (fin ? 1.5 : 1), (fin ? VENT.large[0] * (0.7 + r() * 0.5) : mix(0.014, VENT.large[1], r())) * lg * (pres ? 1.5 : 1), r() * 6.28, (r() - 0.5) * 0.5], i * 4);
-    const n = 0.5 + 0.25 * Math.sin(x * 0.5 + d * 1.9 + 1) + 0.25 * Math.sin(d * 3.1 - x * 0.35), ton = mix(0.30, 1, eclaire(x / kx, d)) * (fin ? 0.14 + 0.70 * Math.pow(r(), 1.5) : (0.012 + (pres ? 0.30 : 0.21) * n * n) * (0.35 + 1.3 * r()));
-    T.set([ton, ton, ton], i * 3);
-  }
-  g.setAttribute('aFin', new THREE.InstancedBufferAttribute(F, 4)); g.setAttribute('aForme', new THREE.InstancedBufferAttribute(G, 4));
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
-  mat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, uniformes);
-    sh.vertexShader = 'attribute float aCote; attribute vec4 aFin, aForme; uniform float uVent, uTemps;\n' + sh.vertexShader
-      .replace('#include <beginnormal_vertex>', `
-        float t = position.x, souleve = aForme.x * (1.0 + uVent * 2.2 * (0.5 + 0.5 * sin(uTemps * 2.4 - instanceMatrix[3].x * 0.9 + instanceMatrix[3].z * 0.5 + aForme.z * 0.2)));
-        float pente = aFin.w * (4.0 * t - 1.0) + aFin.z * (4.0 - 8.0 * t);
-        vec3 fil = normalize(vec3(aFin.x, pente, aFin.y)), travers = normalize(vec3(0.0, 1.0, -0.5 + aForme.w));
-        vec3 objectNormal = normalize(vec3(-0.35 * fil.y - 0.10, 1.0, 0.35) + travers * aCote * 0.30);`)
-      .replace('#include <begin_vertex>', `
-        vec3 transformed = vec3(aFin.x * t, aFin.w * t * (2.0 * t - 1.0) + aFin.z * 4.0 * t * (1.0 - t) + souleve * 4.0 * t * (1.0 - t), aFin.y * t);
-        transformed.y += aForme.x * 0.9 * t * t * t; // la pointe se redresse
-        transformed.y += uVent * 0.10 * t * sin(uTemps * 3.1 + aForme.z);
-        transformed += travers * position.y * aForme.y;`);
-  };
-  const m = new THREE.InstancedMesh(g, mat, nb), groupe = new THREE.Group();
-  m.instanceMatrix.array.set(M); m.instanceColor = new THREE.InstancedBufferAttribute(T, 3);
-  m.receiveShadow = true; m.frustumCulled = false; m.userData.plein = nb;
-  if (pres) m.layers.set(1);
-  groupe.add(m);
-  return groupe;
-}
-
 // Ciel : un dégradé posé derrière tout, calé sur le cadre (pas sur la toile, qui dépasse au-dessus).
 function voute() {
   const c = CIEL.map((h) => { const n = parseInt(h.slice(1), 16); return new THREE.Vector3(n >> 16, (n >> 8) & 255, n & 255).divideScalar(255); });
@@ -180,13 +124,10 @@ export function penombre({ petit, largeur, hauteur }) {
   eclairage(kx);
   const sol = relief(kx), D = PLAN.distance, ciel = voute();
   // L'herbe éclairée, la crête noire, puis les brins tout proches (flous)
-  const taille = (r, n, x, z) => { const d = D - z; return [(0.016 + r() * 0.015) * lg * mix(0.9, 1.5, doux((d - 6) / 12)), (0.30 + 0.32 * n + Math.pow(r(), 2.2) * 0.60) * mix(0.62, 1, doux((d - 13) / 3))]; };
-  const debout = (nb, d0, d1, graine) => prairie(Math.round(nb * k), (r) => {
-    const d = d0 + (d1 - d0) * Math.pow(r(), 0.86), x = (r() - 0.5) * 2 * (Math.max(3, d) * 0.80 + 2.5) * (etroit ? 0.62 : 1);
+  const vallon = prairie(Math.round(96000 * k), (r) => {
+    const d = -5 + 27 * Math.pow(r(), 0.86), x = (r() - 0.5) * 2 * (Math.max(3, d) * 0.80 + 2.5) * (etroit ? 0.62 : 1);
     return [x, D - d];
-  }, taille, true, graine, sol);
-  const vallon = debout(48000, 8.6, 22, 11), proche = debout(30000, -5, 9.0, 14); // le proche sort de la zone nette
-  proche.traverse((o) => o.layers.set(1));
+  }, (r, n, x, z) => { const d = D - z; return [(0.016 + r() * 0.015) * lg * mix(0.9, 1.5, doux((d - 6) / 12)), 0.30 + 0.32 * n + Math.pow(r(), 2.2) * 0.60]; }, true, 11, sol);
   const crete = prairie(Math.round(32000 * k), (r) => {
     const d = 20 + r() * 17, x = (r() - 0.5) * 2 * d * 0.78 * (etroit ? 0.62 : 1), p = Math.hypot(x - PLAN.arbre * kx, D - d);
     return r() < doux((p - 0.7) / 1.6) && [x, D - d];
@@ -199,7 +140,7 @@ export function penombre({ petit, largeur, hauteur }) {
 
   return {
     border(part, pas) { ciel.material.uniforms.bord.value = part; ciel.material.uniforms.pas.value = pas; }, // seul le ciel s'arrête au bord du cadre : le chêne et les deux collines passent devant
-    herbes: { nets: [vallon, crete, couchee(sol, kx, k, lg), couchee(sol, kx, k, lg, true), proche], devant },
+    herbes: { nets: [vallon, crete], devant },
     decor: [ciel, terre(sol, etroit ? 26 : 38), epis(sol, kx, petit)],
     clartes: { ciel: 0.085, jour: 0.035, haut: 0xf0ece8, bas: 0x4e4843 }, SOLEIL,
     placer(arbre) { arbre.position.x = PLAN.arbre * kx; 

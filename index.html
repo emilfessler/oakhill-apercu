@@ -12,9 +12,9 @@
     // Ouverture : à l'arrivée et au rechargement, pas en revenant d'une autre page du site ni si l'on préfère moins d'animations.
     (function (d) {
       d.classList.add('avec-js'); // avant le premier affichage : le menu mobile ne clignote pas
-      var v = (/[?&]variante=(jour|penombre)\b/.exec(location.search) || [])[1]; // par défaut le nuage de points ; ?variante=penombre et ?variante=jour ouvrent les deux autres
-      if (v !== 'jour') d.dataset.variante = 'penombre';
-      if (!v) d.dataset.matiere = 'scan';
+      var q = location.search, v = (/[?&]variante=(jour|penombre)\b/.exec(q) || [])[1], m = (/[?&]matiere=(scan|vent|grain|futur)\b/.exec(q) || [])[1];
+      // sans rien : grains et lignes de force. ?variante=penombre : la v2 ; ?variante=jour : le jour ; ?matiere=scan : nuage de points ; vent : herbe couchée ; grain : grains seuls
+      if (v !== 'jour') { d.dataset.variante = 'penombre'; if (m || !v) d.dataset.matiere = m || 'futur'; }
       var n = performance.getEntriesByType('navigation')[0], t = n ? n.type : '';
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || t === 'back_forward' || location.hash || (t === 'navigate' && document.referrer.indexOf(location.origin + '/') === 0)) return;
       d.classList.add('ouverture');
