@@ -1,0 +1,49 @@
+/* Couleurs, caractères, espacements : tout se règle ici. Valeurs reprises de la maquette Figma (cadre 1440). */
+
+/* SwissNow et SwissTime sont lues sur l'ordinateur. Pour la mise en ligne, ajouter les fichiers web sous licence dans `src`. */
+@font-face { font-family: "SwissNow"; font-weight: 400; src: local("SwissNow-Regular"), local("SwissNow Regular"); }
+@font-face { font-family: "SwissNow"; font-weight: 500; src: local("SwissNow-Medium"), local("SwissNow Medium"); }
+@font-face { font-family: "SwissTime"; font-weight: 400; src: local("SwissTime-Regular"), local("SwissTime Regular"), local("SwissTime"); }
+
+:root {
+  --color-paper: #fafafa;
+  --color-panel: #d9d9d9;
+  --color-ink: #000;
+  --color-muted: #595959;
+  --color-on-scene: #fafafa;
+  --color-ciel: #dae5eb; /* le même bleu délavé que le ciel d'arbre.js, visible pendant le chargement */
+  --color-voile: #ececec;      /* fond des logos partenaires */
+  --color-filet: #bdbdbd;      /* filets de séparation */
+  --color-nuit: #161616;       /* panneau de la plateforme */
+  --color-nuit-doux: #b4b4b4;  /* texte secondaire sur la nuit */
+  --color-pli: #8a8a8a;        /* face à l'ombre des papiers pliés */
+
+  --font-sans: "SwissNow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "SwissTime", "Times New Roman", Times, serif;
+
+  --text-sm: 1rem;
+  --text-nav: 1.125rem;
+  /* Sections sous l'accueil : un cran nettement en dessous */
+  --text-corps: clamp(1rem, 0.95rem + 0.15vw, 1.25rem);
+  --text-chapo: clamp(1.1875rem, 1.05rem + 0.42vw, 1.75rem);
+  --text-sous: clamp(1.3125rem, 1.1rem + 0.6vw, 2rem);
+  --text-nom: clamp(1.5rem, 1.15rem + 0.85vw, 2.5rem);
+  --text-section: clamp(2rem, 1.45rem + 1.4vw, 3.5rem);
+  /* Accueil : tailles de la maquette Figma */
+  --text-lead: clamp(1.375rem, 0.85rem + 1.49vw, 3rem);
+  --text-title: clamp(2.5rem, 1.35rem + 2.93vw, 5.5rem);
+  --text-figure: clamp(2.5rem, 1.6rem + 2.4vw, 5rem);
+
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 10px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 40px; --space-2xl: 67px; --space-3xl: 96px; --space-4xl: 144px;
+
+  --marge: 16px;
+  --bloc: clamp(88px, 10vw, 176px);       /* respiration entre les sections */
+  --colonne: 46.5%;                       /* colonne de gauche de la maquette */
+  --cadre: clamp(400px, 40.42vw, 860px);   /* hauteur du cadre gris : 582 sur 1440 */
+  --debord: clamp(36px, 4.4vw, 92px);     /* ce que la cime dépasse au-dessus */
+  --dur-short: 150ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-arrive: 700ms;
+  --z-texte: 2; --z-nav: 10; --z-ouverture: 20;
+}
