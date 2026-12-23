@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OakHill Asset Management SA — Geneva, Switzerland</title>
+  <meta name="description" content="OakHill Asset Management SA is an independent Swiss asset manager based in Geneva, regulated by FINMA through SO-FIT. Discretionary, advisory and personalised mandates for private clients and institutions.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    // Ouverture : à l'arrivée et au rechargement, pas en revenant d'une autre page du site ni si l'on préfère moins d'animations.
+    (function (d) {
+      d.classList.add('avec-js'); // avant le premier affichage : le menu mobile ne clignote pas
+      var q = location.search, v = (/[?&]variante=(jour|penombre)\b/.exec(q) || [])[1], m = (/[?&]matiere=(scan|vent|grain|futur)\b/.exec(q) || [])[1];
+      // sans rien : grains et lignes de force. ?variante=penombre : la v2 ; ?variante=jour : le jour ; ?matiere=scan : nuage de points ; vent : herbe couchée ; grain : grains seuls
+      if (v !== 'jour') { d.dataset.variante = 'penombre'; if (m || !v) d.dataset.matiere = m || 'futur'; }
+      var n = performance.getEntriesByType('navigation')[0], t = n ? n.type : '';
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || t === 'back_forward' || location.hash || (t === 'navigate' && document.referrer.indexOf(location.origin + '/') === 0)) return;
+      d.classList.add('ouverture');
+      window.secours = setTimeout(function () { d.classList.remove('ouverture'); }, 6000); // si la 3D ne démarre pas, le site s'affiche quand même
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="modulepreload" href="vendor/three/three.module.min.js">
+</head>
+<body>
+  <a class="saut" href="#contenu" data-fr="Aller au contenu">Skip to content</a>
+  <button class="passer" type="button" data-fr="Passer">Skip</button>
+  <header class="tete">
+    <a class="logo" href="./"><img src="assets/logo-oak-hill.png" width="95" height="67" alt="OakHill Asset Management"></a>
+    <button class="bascule" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <ul>
+        <li><a href="#business" data-fr="Activité">Business</a></li>
+        <li><a href="#activities" data-fr="Prestations">Activities</a></li>
+        <li><a href="#platform" data-fr="Plateforme">Platform</a></li>
+        <li><a href="#team" data-fr="Équipe">Team</a></li>
+        <li><a href="#partners" data-fr="Partenaires">Partners</a></li>
+        <li><a href="#regulatory" data-fr="Réglementation">Regulatory</a></li>
+      </ul>
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <button type="button" lang="en" data-langue="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" lang="fr" data-langue="fr" aria-pressed="false" aria-label="Français">FR</button>
+      </div>
+      <a class="joindre" href="#contact" data-fr="Nous contacter">Contact us</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="intro">
+      <h1><b data-fr="Intégrité">Integrity</b><br><i data-fr="Agilité">Agility</i> <span data-fr="Continuité">Continuity</span></h1>
+      <p data-fr="OakHill Asset Management SA est un gérant de fortune indépendant basé à Genève. Nous proposons des mandats sur mesure, en toute indépendance des banques dépositaires, des gérants de fonds et des analystes financiers.">We are a boutique independent asset manager based in Geneva. With complete freedom from custodian banks, fund managers, and financial analysts.</p>
+    </section>
+
+    <section class="cadre" id="cadre" aria-label="Geneva, Switzerland">
+      <div class="scene">
+        <canvas id="scene" role="img" aria-label="A tall paper-folded oak in black and white, standing between two hills, its left side caught by orange sunrise light" data-fr-label="Un grand chêne en papier plié, noir et blanc, entre deux collines, éclairé à gauche par la lumière orange du soleil levant"></canvas>
+        <noscript><style>#scene { display: none; }</style><img src="assets/arbre.webp" alt="A tall paper-folded oak in black and white, standing between two hills"></noscript>
+      </div>
+      <div class="lieu">
+        <span data-fr="Genève">Geneva</span>
+        <time id="heure"></time>
+        <span data-fr="(Suisse)">(Switzerland)</span>
+      </div>
+    </section>
+
+    <dl class="chiffres">
+      <div><dt data-fr="Création">Creation</dt><dd>2009</dd></div>
+      <div><dt data-fr="Opérations de capital-investissement">Private equity deals</dt><dd>30+</dd></div>
+      <div><dt data-fr="Inventaire d’actifs">Asset inventory</dt><dd>720+</dd></div>
+      <div><dt data-fr="Banques partenaires">Partner banks</dt><dd>30</dd></div>
+    </dl>
+
+    <section class="bloc" id="business" aria-label="Business &amp; philosophy" data-fr-label="Activité &amp; philosophie">
+      <div class="duo">
+        <h2 class="devise"><b data-fr="Préserver le capital.">Preserving capital.</b><br><i data-fr="Rechercher les rendements.">Seeking returns.</i><br><span data-fr="Toujours indépendant.">Always independent.</span></h2>
+        <div>
+          <p class="chapo" data-fr="OakHill Asset Management SA fonde sa stratégie de gestion sur la diligence et la loyauté, dans un cadre réglementé et hautement professionnel. Nos objectifs principaux sont la préservation du capital et la recherche d’un rendement absolu positif adapté à chaque profil de risque.">OakHill Asset Management SA focuses its management strategy on diligence and loyalty within a regulated and highly professional framework. Our main objectives are to preserve capital while seeking a positive absolute return suited to each risk profile.</p>
+          <div class="suite"><p data-fr="Contrairement aux profils figés des institutions bancaires, nos mandats restent flexibles — ce qui nous permet de revenir rapidement à la liquidité lorsque les conditions de marché se détériorent. Nous sommes pleinement autonomes vis-à-vis des banques dépositaires, des gérants de fonds et des analystes financiers, ce qui nous offre une totale liberté dans le choix des véhicules d’investissement.">Unlike the fixed profiles of banking institutions, our mandates remain flexible — allowing us to move decisively to liquidity when market conditions deteriorate. We are fully autonomous from custodian banks, fund managers, and financial analysts, giving us total freedom in the selection of investment vehicles.</p><p data-fr="Au-delà de la gestion de portefeuille, OakHill met son réseau au service des clients à la recherche de conseils juridiques, de structuration de sociétés, de planification successorale, de financement, d’accès aux marchés privés et d’accès pré-IPO.">Beyond portfolio management, OakHill puts its network at the service of clients seeking legal advice, company structuring, estate planning, financing, private markets, and pre-IPO access.</p></div>
+          <a class="lien" href="#team" data-fr="Découvrir l’équipe">Explore the team</a>
+        </div>
+      </div>
+      <ul class="principes">
+        <li><h3 data-fr="Préservation du capital">Capital preservation</h3><p data-fr="Protéger votre patrimoine à travers les cycles de marché est l’objectif premier : les rendements absolus découlent d’une gestion prioritaire du risque.">Protecting your wealth across market cycles is the primary objective; absolute returns follow from managing risk first.</p></li>
+        <li><h3 data-fr="Indépendance totale">Full independence</h3><p data-fr="Pas de produits propriétaires, pas de rétrocessions. Vos actifs sont déposés auprès de la banque dépositaire de votre choix.">No proprietary products, no retrocessions. Your assets are held at the custodian bank of your choice.</p></li>
+        <li><h3 data-fr="Gestion sur mesure">Tailor-made management</h3><p data-fr="Chaque mandat est conçu autour de votre horizon d’investissement, de votre tolérance au risque, de votre devise de référence et de vos contraintes spécifiques.">Every mandate is designed around your investment horizon, risk tolerance, reference currency, and specific constraints.</p></li>
+        <li><h3 data-fr="Transparence en temps réel">Real-time transparency</h3><p data-fr="De l’ouverture à la clôture de chaque position, vous recevez un rapport à la fréquence que vous choisissez — avec une visibilité complète à chaque étape.">From the opening to the closing of each position, you receive reporting at the frequency you choose, with full visibility at every step.</p></li>
+      </ul>
+    </section>
+
+    <figure class="planche"><img src="assets/feuilles.webp" width="2200" height="917" loading="lazy" alt="Folded-paper oak leaves, black and white, the left side of the crown lit orange by the sunrise" data-fr-label="Feuilles de chêne en papier plié, noir et blanc, le côté gauche de la couronne éclairé en orange par le soleil levant"></figure>
+
+    <section class="bloc" id="activities" aria-labelledby="t-activities">
+      <div class="duo">
+        <h2 id="t-activities"><span data-fr="Six manières de">Six ways we</span><br><span data-fr="gérer votre patrimoine">manage your wealth</span></h2>
+        <p class="chapo" data-fr="Que vous souhaitiez une gestion entièrement déléguée à notre équipe, un accompagnement conseil pour vos propres décisions ou un accès aux opportunités des marchés privés, OakHill structure le mandat adapté à votre situation.">Whether you require full discretionary control delegated to our team, advisory support for your own decisions, or access to private market opportunities, OakHill structures the right mandate around your situation.</p>
+      </div>
+      <div class="mandats">
+        <details open>
+          <summary><h3 data-fr="Gestion discrétionnaire">Discretionary management</h3><ul class="mots"><li data-fr="Obligataire">Fixed income</li><li data-fr="Revenu">Income</li><li data-fr="Équilibré">Balanced</li><li data-fr="Croissance">Growth</li></ul></summary>
+          <p data-fr="Nous définissons ensemble votre profil d’investissement — tolérance au risque, horizon, attentes de performance, devise, ce qui nous aide à définir le profil d’investissement le mieux adapté. Nous gérons ensuite votre portefeuille intégralement pour votre compte.">We define your investment profile together, including risk tolerance, horizon, performance expectations, and currency. This helps us define the most appropriate profile and manage your portfolio fully on your behalf.</p>
+        </details>
+        <details>
+          <summary><h3 data-fr="Mandat conseil">Advisory mandate</h3><ul class="mots"><li data-fr="Actions">Equities</li><li data-fr="Obligations">Bonds</li><li data-fr="Devises">Currencies</li><li data-fr="Matières premières">Commodities</li></ul></summary>
+          <p data-fr="Nous apportons notre expertise des marchés et une sélection d’opportunités adaptées aux besoins du client. Chaque décision vous revient ; une fois votre décision prise, nous la suivons en temps réel.">We provide market expertise and a curated selection of opportunities aligned with what you are looking for. Decision-making remains with you; once you have made a decision, we monitor it in real time.</p>
+        </details>
+        <details>
+          <summary><h3 data-fr="Mandat personnalisé">Personalised mandate</h3><ul class="mots"><li data-fr="Thématique">Thematic</li><li data-fr="Limites sectorielles">Sector limits</li><li data-fr="Biais sur mesure">Custom bias</li></ul></summary>
+          <p data-fr="Nous proposons également une structure très flexible lorsque la gestion discrétionnaire standard ne s’applique pas, par exemple en cas de contraintes de pondération, de limites sectorielles ou de biais thématiques, avec une approche entièrement adaptée à votre situation et à vos besoins.">We also offer a highly flexible structure for situations where standard discretionary management may not apply, such as weighting constraints, sector limitations, or thematic biases, fully personalised to your situation and needs.</p>
+        </details>
+        <details>
+          <summary><h3 data-fr="Gestion de fonds d’investissement">Investment fund management</h3><ul class="mots"><li data-fr="Fonds propres">Own funds</li><li data-fr="Label tiers">Third-party label</li></ul></summary>
+          <p data-fr="Nous gérons notre propre gamme de fonds d’investissement et pouvons également accompagner des institutions souhaitant déléguer la gestion de fonds sous leur propre label et selon leur stratégie.">We manage our own range of investment funds and accept mandates from institutions to manage funds under their label and strategy.</p>
+        </details>
+        <details>
+          <summary><h3 data-fr="Marchés privés">Private markets</h3><ul class="mots"><li data-fr="Capital-investissement">Private equity</li><li data-fr="Dette privée">Private credit</li><li data-fr="Infrastructures">Infrastructure</li><li data-fr="Actifs réels">Real assets</li><li data-fr="Pré-IPO">Pre-IPO</li></ul></summary>
+          <p data-fr="Accès à un large éventail d’opportunités sur les marchés privés tels que le capital-investissement, la dette privée, les infrastructures et les actifs réels via des participations directes, des co-investissements et des structures de fonds sélectionnées.">We have access to a broad spectrum of private market opportunities, including private equity, private credit, infrastructure, and real assets, through direct participations, co-investments, and curated fund structures.</p>
+        </details>
+        <details>
+          <summary><h3 data-fr="Réseau &amp; services de conseil">Network &amp; advisory services</h3><ul class="mots"><li data-fr="Juridique">Legal</li><li data-fr="Planification successorale">Estate planning</li><li data-fr="Financement">Financing</li></ul></summary>
+          <p data-fr="Au-delà de la gestion d’actifs, nous mettons nos clients en relation avec notre réseau pour la structuration juridique, la planification successorale, la création de sociétés et les solutions de financement.">Beyond investment management, we connect clients with our network for legal structuring, estate planning, company formation, and financing solutions.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="bloc" id="onboarding" aria-labelledby="t-onboarding">
+      <div class="duo">
+        <h2 id="t-onboarding" data-fr="Cycle d’intégration client">Client onboarding lifecycle</h2>
+        <p class="chapo" data-fr="OakHill suit un processus d’intégration clair afin de comprendre votre situation, d’effectuer les contrôles réglementaires, de coordonner l’ouverture du compte et d’adapter le rapport à votre rythme préféré.">OakHill follows a clear onboarding process designed to understand your situation, complete regulatory checks, coordinate account opening, and keep reporting aligned with your preferred rhythm.</p>
+      </div>
+      <!-- Largeur des étapes proportionnelle à leur durée : 1, 2, 2 semaines, puis le suivi continue. -->
+      <ol class="etapes">
+        <li><span class="rang" data-fr="Étape 01">Step 01</span><h3 data-fr="Analyse du dossier">Case analysis</h3><p data-fr="1 semaine">1 week</p></li>
+        <li><span class="rang" data-fr="Étape 02">Step 02</span><h3 data-fr="Revue KYC et conformité">KYC and compliance review</h3><p data-fr="2 semaines">2 weeks</p></li>
+        <li><span class="rang" data-fr="Étape 03">Step 03</span><h3 data-fr="Ouverture du compte bancaire">Bank account opening</h3><p data-fr="2 semaines">2 weeks</p></li>
+        <li><span class="rang" data-fr="Étape 04">Step 04</span><h3 data-fr="Rapport">Reporting</h3><p data-fr="Mensuel ou sur demande">Monthly or on-demand</p></li>
+      </ol>
+      <p class="note" data-fr="Les délais sont indicatifs et peuvent varier selon la banque dépositaire choisie, les documents requis et la complexité de la situation du client.">Timeframes are indicative and may vary depending on the selected custodian bank, documentation requirements, and the complexity of the client situation.</p>
+    </section>
+
+    <section class="bloc nuit" id="platform" aria-labelledby="t-platform">
+      <div class="duo">
+        <h2 id="t-platform" data-fr="Plateforme d’investissement">Investment Platform</h2>
+        <p class="chapo" data-fr="OakHill combine la recherche des banques dépositaires, les données Bloomberg, les signaux de market timing et une discipline d’investissement rigoureuse afin d’identifier des opportunités à travers un processus transparent et systématique.">OakHill combines custodian-bank research, Bloomberg data, market timing signals, and disciplined investment judgement to identify opportunities through a transparent, systematic process.</p>
+      </div>
+      <ul class="volets">
+        <li><h3 data-fr="Objectifs">Objectives</h3><h4 data-fr="Identification transparente des opportunités">Transparent opportunity identification</h4><p data-fr="Une méthodologie systématique et transparente aide à identifier les opportunités de marché à tout moment, tout en gardant chaque idée compréhensible et alignée avec la stratégie client définie avec OakHill.">A systematic and transparent methodology helps identify market opportunities at all times, while keeping each idea understandable and aligned with the client strategy defined with OakHill.</p><ul class="mots"><li data-fr="Méthodologie">Methodology</li><li data-fr="Transparence">Transparency</li></ul></li>
+        <li><h3 data-fr="Moyens">Means</h3><h4 data-fr="Recherche et sources de marché">Research and market sources</h4><p data-fr="La plateforme consolide Bloomberg, la recherche des banques dépositaires, les analystes financiers, les marchés des capitaux, les fonds et les produits structurés afin d’élargir l’univers d’investissement d’OakHill.">The platform consolidates Bloomberg, custodian-bank research, financial analysts, capital markets, funds, and structured products so OakHill can use a broader investment universe.</p><ul class="mots"><li>Bloomberg</li><li data-fr="Recherche">Research</li></ul></li>
+        <li><h3 data-fr="Solutions">Solutions</h3><h4 data-fr="Toutes classes d’actifs">Across asset classes</h4><p data-fr="La recherche qualitative est combinée avec le timing quantitatif, les graphiques et les données de marché afin de sélectionner des opportunités pertinentes sur les actions, devises, matières premières, fonds, produits structurés et stratégies sur options.">Qualitative research is combined with quantitative timing, charts, and market data to select relevant opportunities across equities, currencies, commodities, funds, structured products, and options strategies.</p><ul class="mots"><li data-fr="Actions">Equities</li><li data-fr="Options">Options</li></ul></li>
+      </ul>
+      <div class="mtv">
+        <div><h3 data-fr="Market Timing View">Market Timing View</h3><h4 data-fr="Signaux directionnels simples">Simple directional signals</h4><p data-fr="Le MTV synthétise les données de marché en indications claires — positives, neutres ou négatives — appuyées par l’analyse graphique. Il permet de valider le profil risque/rendement d’une opportunité avant toute sélection.">MTV translates market data into simple positive, neutral, or negative directional signals, visually supported by charts and used to confirm risk/reward before selection.</p><ul class="mots"><li data-fr="Signaux">Signals</li><li data-fr="Risque/rendement">Risk/reward</li></ul></div>
+        <ul class="signaux">
+          <li class="haut"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="clair" d="M40 6v52L12 74z"/><path class="ombre" d="M40 6l28 68-28-16z"/></svg><span data-fr="Positif">Positive</span></li>
+          <li class="plat"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="clair" d="M40 6v52L12 74z"/><path class="ombre" d="M40 6l28 68-28-16z"/></svg><span data-fr="Neutre">Neutral</span></li>
+          <li class="bas"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="clair" d="M40 6v52L12 74z"/><path class="ombre" d="M40 6l28 68-28-16z"/></svg><span data-fr="Négatif">Negative</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bloc" id="team" aria-labelledby="t-team">
+      <div class="duo">
+        <h2 id="t-team" data-fr="L’équipe derrière OakHill">The team behind OakHill</h2>
+        <p class="chapo" data-fr="OakHill Asset Management SA est dirigée par un conseil d’administration expérimenté et diversifié, alliant des décennies d’expertise en gestion d’investissements, services de family office et conseil financier auprès de clients privés et institutionnels.">OakHill Asset Management SA is led by an experienced and diverse board of directors, combining decades of expertise in investment management, family office services, and financial advisory for private and institutional clients.</p>
+      </div>
+      <ul class="equipe">
+        <li>
+          <img src="assets/equipe/george-pal.jpg" width="172" height="270" alt="George Pal" loading="lazy">
+          <div><h3>George Pal</h3><p class="role" data-fr="Associé &amp; Président du Conseil">Partner &amp; Chairman of the Board</p></div>
+          <div class="parcours"><p data-fr="George Pal a fondé OakHill Asset Management en 2009. Fort de sa vaste expérience dans les ventes à revenu fixe, acquise au cours de ses neuf années en tant que trader chez HSBC, il se concentre principalement sur la gestion active d’actifs. Il s’attache à proposer des stratégies d’investissement rigoureuses, adaptées aux objectifs à long terme de ses clients privés et institutionnels.">George Pal founded OakHill Asset Management in 2009. With extensive experience in fixed income sales gained through nine years as a trader at HSBC, he mainly focuses on active asset management. He is dedicated to delivering disciplined investment strategies tailored to the long-term objectives of private and institutional clients.</p><a href="https://www.linkedin.com/in/george-pal-7170a51/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, George Pal" data-fr-label="Profil LinkedIn, George Pal"><span data-fr="Profil LinkedIn">LinkedIn profile</span></a></div>
+        </li>
+        <li>
+          <img src="assets/equipe/marcos-aguilera.jpg" width="204" height="204" alt="Marcos Aguilera" loading="lazy">
+          <div><h3>Marcos Aguilera</h3><p class="role" data-fr="Associé">Partner</p></div>
+          <div class="parcours"><p data-fr="Marcos Aguilera est associé gérant principal chez OakHill Asset Management, avec plus de 25 ans d’expérience dans la banque privée, plus particulièrement dans la gestion de patrimoine. Il a précédemment travaillé chez UBP en tant que directeur général pour les régions du Moyen-Orient et de l’Afrique, ce qui lui a permis d’acquérir une solide expertise dans le conseil des clients internationaux.">Marcos Aguilera is Senior Managing Partner at OakHill Asset Management, with over 25 years of experience in private banking, specializing in wealth management. He previously worked at UBP as a Managing Director covering the Middle East and Africa, allowing him to develop substantial expertise in advising international clients.</p><a href="https://www.linkedin.com/in/marcos-aguilera-100731152/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, Marcos Aguilera" data-fr-label="Profil LinkedIn, Marcos Aguilera"><span data-fr="Profil LinkedIn">LinkedIn profile</span></a></div>
+        </li>
+        <li>
+          <img src="assets/equipe/rayan-houdrouge.jpg" width="800" height="800" alt="Rayan Houdrouge" loading="lazy">
+          <div><h3>Rayan Houdrouge</h3><p class="role" data-fr="Membre du Conseil">Board Member</p></div>
+          <div class="parcours"><p data-fr="Rayan Houdrouge est membre du conseil d’administration d’OakHill Asset Management. Il possède plus de 20 ans d’expérience en tant que conseiller juridique. Anciennement associé chez Lenz &amp; Staehelin, il est aujourd’hui associé chez Walder Wyss. Il dispose d’une expertise approfondie en transferts de cadres dirigeants, contentieux, enquêtes internes, restructurations et transferts d’entreprises.">Rayan Houdrouge is a Board Member at OakHill Asset Management. He has over 20 years of experience as a legal advisor, having previously been a Partner at Lenz &amp; Staehelin and currently serving as a Partner at Walder Wyss. He has extensive expertise in executive transfers, litigation, internal investigations, restructurings and business transfers.</p><a href="https://www.linkedin.com/in/rayan-houdrouge-804a3623/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, Rayan Houdrouge" data-fr-label="Profil LinkedIn, Rayan Houdrouge"><span data-fr="Profil LinkedIn">LinkedIn profile</span></a></div>
+        </li>
+        <li>
+          <img src="assets/equipe/brouk-nikodimos.jpg" width="640" height="800" alt="Brouk Menassie Nikodimos" loading="lazy">
+          <div><h3>Brouk Menassie Nikodimos</h3><p class="role" data-fr="Associé">Partner</p></div>
+          <div class="parcours"><p data-fr="Brouk Nikodimos est associé chez OakHill Wealth Management, avec plus de 20 ans d’expérience dans les activités de marché et la gestion de la relation clientèle au sein de banques suisses telles que Deutsche Bank Suisse et UBP. Il joue un rôle clé dans le développement et le maintien de partenariats durables avec les clients et les parties prenantes.">Brouk Nikodimos is a Partner at OakHill Wealth Management, with over 20 years of experience in trading and relationship management at Swiss banks such as Deutsche Bank Suisse and UBP, with a particular focus on acquisitions in the Middle East and Africa. He plays a key role in building and maintaining long-term partnerships with clients and stakeholders.</p></div>
+        </li>
+        <li>
+          <img src="assets/equipe/jaume-sabater.jpg" width="400" height="400" alt="Jaume Sabater Martos" loading="lazy">
+          <div><h3>Jaume Sabater Martos</h3><p class="role" data-fr="Associé">Partner</p></div>
+          <div class="parcours"><p data-fr="Jaume Sabater est associé chez OakHill Asset Management. Ancien directeur à la Banque Privée Edmond de Rothschild S.A., il est aujourd’hui cofondateur et CEO de Stoneweg, une société spécialisée dans l’immobilier. Il possède une expertise approfondie dans le domaine des investissements alternatifs, complétant ainsi l’ensemble des compétences de l’équipe.">Jaume Sabater is a Partner at OakHill Asset Management. He is a former Director at Banque Privée Edmond de Rothschild S.A. and is currently the Co-Founder and CEO of Stoneweg, a firm specializing in real estate. He possesses extensive expertise in the field of alternative investments, rounding out the team’s overall skill set.</p><a href="https://www.linkedin.com/in/jaume-sabater-a16b212/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, Jaume Sabater Martos" data-fr-label="Profil LinkedIn, Jaume Sabater Martos"><span data-fr="Profil LinkedIn">LinkedIn profile</span></a></div>
+        </li>
+        <li>
+          <img src="assets/equipe/dmitrii-trofimov.jpg" width="450" height="450" alt="Dmitrii Trofimov" loading="lazy">
+          <div><h3>Dmitrii Trofimov</h3><p class="role" data-fr="Directeur">Director</p></div>
+          <div class="parcours"><p data-fr="Dmitrii Trofimov est directeur général chez OakHill Asset Management. Il possède plus de 10 ans d’expérience dans la banque privée et a travaillé au sein d’établissements tels qu’EFG Bank, Julius Baer et Bank J. Safra Sarasin. Il est reconnu pour la qualité de son service et sa capacité à entretenir des relations de confiance avec ses clients.">Dmitrii Trofimov is a Managing Director at OakHill Asset Management. He has over 10 years of experience in private banking, having worked at institutions including EFG Bank, Julius Baer and Bank J. Safra Sarasin. He is recognized for delivering exceptional client service and maintaining strong client relationships.</p><a href="https://www.linkedin.com/in/dmitrii-trofimov-b00a4522/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, Dmitrii Trofimov" data-fr-label="Profil LinkedIn, Dmitrii Trofimov"><span data-fr="Profil LinkedIn">LinkedIn profile</span></a></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="bloc" id="partners" aria-labelledby="t-partners">
+      <div class="duo">
+        <h2 id="t-partners" data-fr="Partenaires stratégiques">Strategic Partners</h2>
+        <p class="chapo" data-fr="OakHill collabore avec des partenaires sélectionnés qui complètent notre perspective d’investissement et notre accès aux opportunités.">OakHill collaborates with selected partners that complement our investment perspective and access to opportunities.</p>
+      </div>
+      <ul class="partenaires">
+        <li><a href="https://bridgelinepartners.com/" target="_blank" rel="noopener noreferrer"><span class="enseigne"><img src="assets/partenaires/bridgeline.png" width="986" height="224" alt="BridgeLine Capital Partners" loading="lazy"></span><span data-fr="Marchés privés et opportunités d’investissement.">Private markets and investment opportunities.</span><span class="lien" data-fr="Visiter le site du partenaire">Visit partner website</span></a></li>
+        <li><a href="https://www.stoneweg.com/" target="_blank" rel="noopener noreferrer"><span class="enseigne"><img src="assets/partenaires/stoneweg.png" width="800" height="560" alt="Stoneweg" loading="lazy"></span><span data-fr="Expertise en immobilier et investissements alternatifs.">Real estate and alternative investment expertise.</span><span class="lien" data-fr="Visiter le site du partenaire">Visit partner website</span></a></li>
+      </ul>
+    </section>
+
+    <section class="bloc" id="regulatory" aria-labelledby="t-regulatory">
+      <div class="duo">
+        <h2 id="t-regulatory" data-fr="Sécurité et confidentialité assurées">Security and confidentiality, assured</h2>
+        <div class="regles"><p data-fr="OakHill Asset Management SA est soumise aux règles de conduite édictées par SO-FIT, organisme d’autorégulation reconnu par la FINMA, l’Autorité fédérale de surveillance des marchés financiers. Notre dispositif de conformité couvre les obligations en matière de lutte contre le blanchiment et les règles professionnelles régissant la gestion de fortune indépendante en Suisse.">OakHill Asset Management SA is subject to the rules of conduct issued by SO-FIT, a self-regulatory organisation approved by FINMA — the Swiss Financial Market Supervisory Authority. Our compliance framework covers anti-money-laundering obligations and the professional conduct rules governing independent asset management in Switzerland.</p><p data-fr="Nous traitons exclusivement des opérations et conseils en investissement. Les transferts et retraits ne peuvent être ordonnés que directement par vous, le client, auprès de votre banque dépositaire.">We deal exclusively with investment operations and advice. Transfers and withdrawals can only be ordered directly by you, the client, with your chosen custodian bank.</p></div>
+      </div>
+      <ul class="garanties">
+        <li><h3 data-fr="Régulé par la FINMA">FINMA regulated</h3><p data-fr="Membre de SO-FIT, organisme d’autorégulation reconnu par la FINMA, garantissant le respect intégral du droit financier suisse.">Member of SO-FIT, the self-regulatory organisation approved by FINMA, ensuring full compliance with Swiss financial law.</p></li>
+        <li><h3 data-fr="Actifs ségrégés">Segregated assets</h3><p data-fr="Vos actifs sont déposés auprès de la banque dépositaire de votre choix. OakHill n’a jamais la garde, uniquement le pouvoir d’investissement sur votre portefeuille.">Your assets are held at the custodian bank of your choice. OakHill never has custody — only investment authority over your portfolio.</p></li>
+        <li><h3 data-fr="Conforme LBA">AML compliant</h3><p data-fr="Conformité totale avec la loi suisse sur le blanchiment d’argent (LBA) et au cadre de prévention du financement du terrorisme.">Full compliance with Swiss anti-money-laundering law (LBA) and the financing of terrorism prevention framework.</p></li>
+        <li><h3 data-fr="Transferts contrôlés par le client">Client-controlled transfers</h3><p data-fr="OakHill se concentre sur la gestion d’investissement. Les mouvements de trésorerie et les retraits restent instruits directement entre le client et la banque dépositaire.">OakHill focuses on investment management. Cash movements and withdrawals remain instructed directly between the client and the custodian bank.</p></li>
+        <li><h3 data-fr="Gérant de fortune indépendant suisse réglementé">Regulated Swiss Independent Asset Manager</h3><ul><li data-fr="Régulé par la FINMA — SO-FIT">FINMA — SO-FIT regulated</li><li data-fr="Rapport de portefeuille en temps réel">Real-time portfolio reporting</li><li data-fr="Indépendance totale — aucun conflit d’intérêt">Full independence — no conflicts of interest</li><li data-fr="Banque dépositaire au choix du client">Client’s choice of custodian bank</li><li data-fr="Bloomberg — Toutes classes d’actifs">Bloomberg — All asset classes</li></ul></li>
+      </ul>
+    </section>
+
+    <figure class="planche"><img src="assets/plan-large.webp" width="2200" height="917" loading="lazy" alt="The oak seen from the meadow, folded-paper birds flying off over the hills" data-fr-label="Le chêne vu depuis la prairie, des oiseaux en papier plié s’envolent au-dessus des collines"></figure>
+
+    <section class="contact" id="contact" aria-labelledby="t-contact">
+      <div>
+        <h2 id="t-contact" data-fr="Contacter OakHill">Contact OakHill</h2>
+        <address>
+          <p>Rue Verdaine 11<br><span data-fr="1204 Genève, Suisse">1204 Geneva, Switzerland</span></p>
+          <p><a href="tel:+41223100086">+41 22 310 00 86</a><br><a href="mailto:info@oakhill-am.com">info@oakhill-am.com</a></p>
+        </address>
+      </div>
+      <form class="champs" data-destinataire="info@oakhill-am.com" novalidate>
+        <div><label for="nom" data-fr="Nom">Name</label><input id="nom" name="nom" autocomplete="name" required></div>
+        <div><label for="email" data-fr="E-mail">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+        <button class="btn" type="submit" data-fr="Envoyer le message">Send message</button>
+        <p class="etat" id="etat" role="status"><span data-fr="Ce formulaire ouvre votre client email afin d’envoyer le message à OakHill. Aucune information n’est stockée par cette page statique.">This form opens your email client to send the message to OakHill. No information is stored by this static page.</span></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="mentions">
+      <p data-fr="© 2026 OakHill Asset Management SA. Tous droits réservés.">© 2026 OakHill Asset Management SA. All rights reserved.</p>
+      <p data-fr="Autorisée et régulée par la FINMA via SO-FIT — Genève, Suisse">Authorised and regulated by FINMA through SO-FIT — Geneva, Switzerland</p>
+    </div>
+    <details id="legal">
+      <summary data-fr="Mentions légales (texte en anglais)">Legal notice</summary>
+      <div class="notice" lang="en">
+        <p>OakHill Asset Management SA is a société anonyme incorporated under Swiss law, registered with the Geneva Commercial Register. Registered office: Rue Verdaine 11, 1204 Geneva, Switzerland.</p>
+        <div><h3>Regulatory status</h3><p>OakHill Asset Management SA is authorised and regulated as an independent asset manager by FINMA (Swiss Financial Market Supervisory Authority) through SO-FIT (Swiss Organisation for Financial Intermediaries and Trading Advisors), a self-regulatory organisation approved under the Swiss Financial Institutions Act (FinIA).</p></div>
+        <div><h3>Disclaimer</h3><p>The information contained on this website is for general informational purposes only and does not constitute investment advice, a solicitation, or an offer to buy or sell any financial instrument. Past performance is not a reliable indicator of future results. OakHill Asset Management SA makes no representations or warranties as to the accuracy, completeness, or timeliness of the information provided. The firm accepts no liability for any loss or damage arising from reliance on such information.</p></div>
+        <div><h3>Intellectual property</h3><p>All content on this website, including text, graphics, logos, and software, is the property of OakHill Asset Management SA and is protected by applicable Swiss and international intellectual property laws. Reproduction or distribution without prior written consent is prohibited.</p></div>
+        <div><h3>Governing law</h3><p>This legal notice is governed by Swiss law. Any disputes arising in connection with this website shall be subject to the exclusive jurisdiction of the courts of Geneva, Switzerland.</p><h3>Privacy</h3><p>This site sets no cookie and uses no tracking tool. Only your language choice is kept on your device.</p></div>
+      </div>
+    </details>
+  </footer>
+  <script type="module" src="page.js"></script>
+</body>
+</html>
