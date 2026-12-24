@@ -71,7 +71,7 @@ if (lignes.length) {
 }
 
 // --- Pied : le relief passe un peu moins vite que la page ---
-const pied = document.querySelector('.texture'), relief = document.querySelector('.relief img');
+const pied = document.querySelector('.texture'), relief = document.querySelector('.relief:not(.plantee) img');
 if (relief && !calme) {
   const suivrePied = () => { const b = pied.getBoundingClientRect(); if (b.top < innerHeight) relief.style.transform = `translateY(${(Math.min(1, (innerHeight - b.top) / b.height) * b.height * 0.1).toFixed(1)}px)`; };
   addEventListener('scroll', suivrePied, { passive: true }); suivrePied();

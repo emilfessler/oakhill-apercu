@@ -6,7 +6,7 @@
   <title data-fr="OakHill Asset Management SA — Genève, Suisse">OakHill Asset Management SA — Geneva, Switzerland</title>
   <meta name="description" content="OakHill Asset Management SA is an independent Swiss asset manager based in Geneva, regulated by FINMA through SO-FIT. Discretionary, advisory and personalised mandates for private clients and institutions.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#fafafa">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     // Ouverture : à l'arrivée et au rechargement, pas en revenant d'une autre page du site ni si l'on préfère moins d'animations.
@@ -98,28 +98,32 @@
       <input class="piste" type="range" min="0" max="100" step="any" value="0" aria-label="Scroll through the principles" data-fr-label="Faire défiler les principes">
     </section>
 
-    <section class="bloc nuit alliance" id="team" aria-labelledby="t-team">
+    <section class="bloc nuit alliance empreinte" id="team" aria-labelledby="t-team">
       <p class="phrase" data-fr="Notre équipe">Our Team</p>
       <h2 id="t-team" lang="fr" class="serif leger">Des regards différents.<br>Une même façon de faire équipe.</h2>
-      <figure role="img" aria-label="Two people in profile, face to face, drawn in points of light" data-fr-label="Deux personnes de profil, face à face, dessinées en points de lumière"><img src="assets/profils.webp" width="1840" height="1716" alt="" loading="lazy"></figure>
+      <figure role="img" aria-label="A head in profile, its relief drawn like a fingerprint in points of light" data-fr-label="Une tête de profil, dont le relief dessine une empreinte digitale, en points de lumière"><img src="assets/empreinte.webp" width="768" height="1024" alt="" loading="lazy"></figure>
       <a class="btn" href="team.html" lang="fr">Découvrir</a>
     </section>
 
-    <section class="bloc prestations defile" id="activities" aria-labelledby="t-activities">
-      <h2 id="t-activities" data-fr="Nous gérons votre patrimoine">We manage your wealth</h2>
-      <ul class="lignes serif leger">
-        <li><a href="activities.html#discretionary"><span data-fr="Gestion discrétionnaire">Discretionary management</span></a></li>
-        <li><a href="activities.html#advisory"><span data-fr="Mandat conseil">Advisory mandate</span></a></li>
-        <li><a href="activities.html#personalised"><span data-fr="Mandat personnalisé">Personalised mandate</span></a></li>
-        <li><a href="activities.html#private-markets"><span data-fr="Marchés privés">Private markets</span></a></li>
-        <li><a href="activities.html#funds"><span data-fr="Gestion de fonds d’investissement">Investment fund management</span></a></li>
-        <li><a href="activities.html#network"><span data-fr="Réseau &amp; services de conseil">Network &amp; advisory services</span></a></li>
-      </ul>
+    <section class="bloc prestations vitrine" id="activities" aria-labelledby="t-activities">
+      <div class="plateau">
+        <h2 id="t-activities" data-fr="Nous gérons votre patrimoine">We manage your wealth</h2>
+        <ul class="titres serif leger">
+          <li><a href="activities.html#discretionary"><span data-fr="Gestion discrétionnaire">Discretionary management</span></a></li>
+          <li><a href="activities.html#advisory"><span data-fr="Mandat conseil">Advisory mandate</span></a></li>
+          <li><a href="activities.html#personalised"><span data-fr="Mandat personnalisé">Personalised mandate</span></a></li>
+          <li><a href="activities.html#private-markets"><span data-fr="Marchés privés">Private markets</span></a></li>
+          <li><a href="activities.html#funds"><span data-fr="Gestion de fonds d’investissement">Investment fund management</span></a></li>
+          <li><a href="activities.html#network"><span data-fr="Réseau &amp; services de conseil">Network &amp; advisory services</span></a></li>
+        </ul>
+        <div class="feuille haute" aria-hidden="true"><img src="assets/feuille.webp" width="671" height="598" alt="" loading="lazy"></div>
+        <div class="feuille basse" aria-hidden="true"><img src="assets/feuille.webp" width="671" height="598" alt="" loading="lazy"></div>
+      </div>
     </section>
   </main>
 
   <footer class="pied texture nuit">
-    <div class="relief" aria-hidden="true"><img src="assets/relief.webp" width="1411" height="1200" loading="lazy" alt=""></div>
+    <div class="relief plantee" aria-hidden="true"><picture><source media="(max-width: 700px)" srcset="assets/pied-grains-mobile.webp"><img src="assets/pied-grains.webp" width="1440" height="1120" loading="lazy" alt=""></picture></div>
     <div class="bloc">
       <p class="grande"><span data-fr="Un partenaire indépendant,">An independent partner,</span><br><span class="sourd" data-fr="libre d’agir entièrement dans votre intérêt">free to act entirely in your interest</span></p>
       <ul><li><a href="business.html" data-fr="Activité">Business</a></li><li><a href="activities.html" data-fr="Prestations">Activities</a></li><li><a href="platform.html" data-fr="Plateforme">Platform</a></li></ul>
@@ -136,8 +140,10 @@
   <script type="module" src="commun.js"></script>
   <script type="module" src="scene.js"></script>
   <script type="module" src="accueil.js"></script>
+  <script type="module" src="prestations.js"></script>
+  <script type="module" src="visuels.js"></script>
   <script type="module" src="mouvement.js"></script>
-  <script type="module" src="alliance.js"></script>
-  <script type="module" src="herbe.js"></script>
+  <script type="module" src="alliance-empreinte.js"></script>
+  <script type="module" src="herbe-grains.js"></script>
 </body>
 </html>
