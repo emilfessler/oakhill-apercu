@@ -43,22 +43,20 @@ async function feuille(combien, poser, img) {
   });
 }
 
-/* Le gland : une noix lisse et sa cupule en écailles, l'attache en haut. Rend le point, sa normale et sa clarté */
-const noix = (a, v) => { const y = 0.10 - 0.56 * v, r = 0.232 * max(0, 1 - v ** 2.7) ** 0.52 * (1 + 0.05 * sin(v * 3)) + 0.018 * (1 - doux(0.94, 1, v)) * doux(0.9, 0.97, v); return [r * cos(a), y - 0.045 * doux(0.955, 1, v), r * sin(a)]; };
-  const RANGS = 9, TOUR = 22, ecaille = (a, v) => { const j = v * RANGS, k = floor(j), u = a / T * TOUR + (k % 2) * 0.5, x = u - floor(u) - 0.5, y = j - k; return [borne(1 - 2 * abs(x) - 0.55 * abs(y - 0.45)), y]; };
-  const cupule = (a, v) => { const [e, y] = ecaille(a, v), t = v ** 0.92 * PI / 2, r = 0.278 * cos(t) ** 0.62 + 0.026 * e * (1.25 - y) * (1 - v * 0.6); return [r * cos(a), 0.055 + 0.235 * sin(t) + 0.004 * e, r * sin(a)]; };
-function gland(alea) {
-  const d = alea(), a = alea() * T; let f, v, c;
-  if (d < 0.52) { f = noix; do v = alea(); while (alea() > max(0.12, (1 - v ** 2.7) ** 0.52)); c = 0.94 - 0.24 * abs(bruit(cos(a) * 9, v * 1.1, sin(a) * 9)) - 0.10 * abs(bruit(cos(a) * 26, v * 1.6, sin(a) * 26)) - 0.60 * exp(-(((v - 0.085) / 0.045) ** 2)) - 0.45 * doux(0.95, 1, v); } // l'ombre sous la cupule, la pointe
-  else { f = cupule; do v = alea(); while (alea() > max(0.15, cos(v * PI / 2) ** 0.62)); const [e, y] = ecaille(a, v); c = -0.06 + 0.62 * e * (1.1 - 0.5 * y) + 0.08 * bruit(a * 20, v * 30, 2); }
-  const [p, n] = surface(f, a, min(v, 0.992), 0.004), s = p[0] * n[0] + p[2] * n[2] + (f === cupule ? n[1] * 0.1 : (p[1] + 0.1) * n[1]) < 0 ? -1 : 1;
-  return [p, n.map((x) => x * s), borne(c), f === noix];
+/* Le bourgeon : un ovale pointu, long de 1, couvert d'écailles qui se chevauchent vers la pointe. Rend le point, sa normale et sa clarté */
+const RANGS = 4.2, TOUR = 4, profil = (v) => 0.235 * sin(PI * (0.14 + 0.86 * v) ** 0.72) ** 1.1;
+const ecaille = (a, v) => { const j = v * RANGS, k = floor(j), u = a / T * TOUR + (k % 2) * 0.5, x = u - floor(u) - 0.5; return 0.98 - 1.9 * x * x - (j - k); }; // la distance au bord libre de l'écaille ; négative, on voit celle de dessous
+const ovale = (a, v) => { const d = ecaille(a, v), r = profil(v) + (d > 0 ? 0.030 * (1 - d) : -0.008) * (1 - v); return [r * cos(a), v, r * sin(a)]; };
+function ecusson(alea) {
+  const a = alea() * T; let v; do v = alea(); while (alea() > max(0.12, profil(v) / 0.235));
+  const [p, n] = surface(ovale, a, min(v, 0.99)), d = ecaille(a, v), c = (d > 0.10 ? 0.30 + 0.70 * doux(0.10, 0.42, d) : -0.1) - 0.5 * doux(0.84, 0.96, v) - 0.5 * doux(0.12, 0.02, v) + 0.08 * bruit(a * 9, v * 12, 4), e = p[0] * n[0] + p[2] * n[2] < 0 ? -1 : 1;
+  return [p, n.map((x) => x * e), borne(c)];
 }
 
 /* La branche : elle entre par la gauche, avance en zigzag et sort à droite. À chaque nœud un rameau, une feuille ou un bourgeon.
    large : la largeur du cadre ; chemin(v) : la hauteur de la branche, de 0 à 1 ; derriere : elle passe derrière le titre, donc sans feuille à cet endroit. Chaque point sait d'où il pousse et quand */
 export async function rameau(combien, poser, img, large, chemin, derriere) {
-  const alea = hasard(41), LOT = 26000, lot = new Float32Array(LOT * 7), bois = [], feuilles = [], glands = []; let k = 0, total = 0, aire = 0;
+  const alea = hasard(41), LOT = 26000, lot = new Float32Array(LOT * 7), bois = [], feuilles = [], bourgeons = []; let k = 0, total = 0, aire = 0, masse = 0;
   const k0 = img.naturalHeight / img.naturalWidth, A = [0.185 - 0.5, (0.5 - 0.895) * k0], B = [0.725 - 0.5, (0.5 - 0.055) * k0], l = hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / l, uy = (B[1] - A[1]) / l;
   await feuille(LOT, (x, y, z, a, b, c, clair) => { // le relevé, remis dans l'axe de sa nervure : u en long, s en travers
     const X = x - A[0], Y = y - A[1]; lot.set([(X * ux + Y * uy) / l, (Y * ux - X * uy) / l, z / l, a * ux + b * uy, b * ux - a * uy, c, clair], k); k += 7;
@@ -73,10 +71,14 @@ export async function rameau(combien, poser, img, large, chemin, derriere) {
     const y = unite(croix([0, 0, 1], e)), z = croix(e, y), c = cos(tour), s = sin(tour);
     feuilles.push({ q, e, y: y.map((v, i) => v * c + z[i] * s), z: z.map((v, i) => v * c - y[i] * s), long, pli, large: 0.56 + 0.34 * alea(), biais: 0.34 * (alea() - 0.5), mange: morsures(), onde: alea() * 9, clair: 1.06 + 0.16 * alea(), ne: ne + 0.015, aire: aire += long * long });
   };
-  const bourgeon = (p, cap, r, ne) => { const q = [p[0] + cos(cap) * r * 2, p[1] + sin(cap) * r * 2, p[2] + 0.004]; segment(p, q, r * 0.8, r, 7, ne); segment(q, [q[0] + cos(cap) * r * 2.2, q[1] + sin(cap) * r * 2.2, q[2]], r, r * 0.15, 8, ne, ne + 0.02); };
+  const bourgeon = (p, cap, taille, ne, dz = 0.25 * (alea() - 0.3)) => { // il gonfle depuis son attache
+    const Y = unite([cos(cap), sin(cap), dz]), tour = alea() * T, X = unite(croix(Y, [sin(tour) * 0.3, 0, 1])); bourgeons.push({ q: p, X, Y, Z: croix(X, Y), taille, ne, masse: masse += taille * taille });
+  };
+  // Au bout d'un rameau de chêne, les bourgeons se serrent : un gros au milieu, un plus petit de chaque côté
+  const grappe = (p, cap, taille, ne) => { bourgeon(p, cap, taille, ne, 0.05); for (const [a, k] of [[-0.80, 0.66], [0.72, 0.74]]) { const r = taille * (0.10 + 0.22 * alea()); bourgeon([p[0] - cos(cap) * r, p[1] - sin(cap) * r, p[2] - 0.006], cap + a + 0.25 * (alea() - 0.5), taille * (k + 0.14 * (alea() - 0.5)), ne + 0.012); } };
   const bouquet = (p, cap, n, long, ne) => { // au bout d'un rameau, les feuilles se serrent en étoile
     for (let i = 0; i < n; i++) { const u = n > 1 ? i / (n - 1) * 2 - 1 : 0; poserFeuille([p[0], p[1], p[2] + 0.012 * (i % 2)], cap + u * 1.0 + 0.55 * (alea() - 0.5), long * (0.68 + 0.55 * alea()), 0.06 + 0.30 * (alea() - 0.4), 0.30 * u + 0.9 * (alea() - 0.5), 0.2 + 0.9 * alea(), ne + 0.010 * i); }
-    for (const a of [-0.5, 0.1, 0.6]) bourgeon(p, cap + a, 0.0085, ne);
+    for (const a of [-0.5, 0.6]) bourgeon(p, cap + a, 0.062, ne);
   };
   // Un trait de bois qui hésite : le cap dérive à chaque pas. Rend l'arrivée et le cap
   const trait = (p, cap, long, r, r1, d, gr, tordu = 0.5) => {
@@ -84,7 +86,7 @@ export async function rameau(combien, poser, img, large, chemin, derriere) {
     for (let j = 1; j <= n; j++) { a += tordu * bruit(gr * 3.7 + j * 0.8, gr, 7) * 0.55; const w = long / n, s = [q[0] + cos(a) * w, q[1] + sin(a) * w, q[2] + 0.010 * bruit(j * 0.6, gr, 5)], e = (v) => (r + (r1 - r) * v) * (1 + 0.16 * bruit(v * 5, gr * 2.1, 1)); segment(q, s, e((j - 1) / n), e(j / n), gr + j * 0.1, quand(d + w * (j - 1)), quand(d + w * j)); q = s; }
     return [q, a];
   };
-  const seule = (p, cap, long, ne) => poserFeuille(p, cap, long, 0.05 + 0.36 * (alea() - 0.4), 1.3 * (alea() - 0.5), 0.2 + 1.0 * alea(), ne);
+  const seule = (p, cap, long, ne) => { poserFeuille(p, cap, long, 0.05 + 0.36 * (alea() - 0.4), 1.3 * (alea() - 0.5), 0.2 + 1.0 * alea(), ne); bourgeon(p, cap + (alea() < 0.5 ? -0.65 : 0.65), 0.075 + 0.02 * alea(), ne + 0.02); }; // un bourgeon à l'aisselle de la feuille
   const rameauCourt = (p, cap, r, long, nb, d, gr) => { const [q, a] = trait(p, cap, long, r, r * 0.72, d, gr); bouquet(q, a, nb, 0.27, quand(d + long)); };
   const rameauLong = (p, cap, r, long, d, gr) => {
     const [q, a] = trait(p, cap, long * 0.45, r, r * 0.82, d, gr); seule(q, a + 1.15, 0.25, quand(d + long * 0.45));
@@ -93,19 +95,16 @@ export async function rameau(combien, poser, img, large, chemin, derriere) {
   const moignon = (p, cap, r, long, d, gr) => { // cassé net : le bout reste large, avec deux échardes
     const [q, a] = trait(p, cap, long, r, r * 0.80, d, gr, 0.25); for (const [c, l] of [[-0.35, 0.030], [0.28, 0.019]]) trait([q[0] - sin(a) * r * c * -1.4, q[1] + cos(a) * r * c * -1.4, q[2]], a + c * 0.6, l, r * 0.34, r * 0.05, d + long, gr + 2 + c, 0.1);
   };
-  const brindille = (p, cap, long, d, gr) => { const [q, a] = trait(p, cap, long * 0.55, 0.0085, 0.0065, d, gr, 0.9), [o, b] = trait(q, a + (gr % 2 ? 0.6 : -0.6), long * 0.45, 0.0062, 0.0042, d + long * 0.55, gr + 1, 0.9); bourgeon(q, a - (gr % 2 ? 0.7 : -0.7), 0.0065, quand(d + long * 0.55)); bourgeon(o, b, 0.0065, quand(d + long)); };
-  // Deux glands au bout d'un long pédoncule, comme sur le chêne pédonculé
-  const deuxGlands = (p, ne) => {
-    const bout1 = [p[0] + 0.012, p[1] - 0.055, 0.03]; segment(p, bout1, 0.0085, 0.0070, 3, ne, ne + 0.02);
-    for (const [cap, tige, taille, tour] of [[-2.30, 0.060, 0.225, 0.25], [-0.86, 0.075, 0.240, -0.30]]) {
-      const e = [cos(cap), sin(cap), 0.10], q = bout1.map((v, i) => v + e[i] * tige); segment(bout1, q, 0.0070, 0.0085, 5 + cap, ne + 0.02, ne + 0.04);
-      const Y = unite(e.map((v) => -v)), X = unite(croix(Y, [sin(tour), 0, cos(tour)])); glands.push({ q, X, Y, Z: croix(X, Y), taille, ne: ne + 0.045 });
-    }
+  const brindille = (p, cap, long, d, gr) => { const [q, a] = trait(p, cap, long * 0.55, 0.0085, 0.0065, d, gr, 0.9), [o, b] = trait(q, a + (gr % 2 ? 0.6 : -0.6), long * 0.45, 0.0062, 0.0042, d + long * 0.55, gr + 1, 0.9); bourgeon(q, a - (gr % 2 ? 0.7 : -0.7), 0.070, quand(d + long * 0.55)); grappe(o, b, 0.105, quand(d + long)); };
+  // Un rameau d'hiver, sans feuille : des bourgeons de part et d'autre, puis la grappe du bout
+  const jeune = (p, cap, r, long, d, gr) => {
+    let q = p, a = cap; for (let j = 0; j < 3; j++) { const l = long * [0.42, 0.33, 0.25][j]; [q, a] = trait(q, a + [0, 0.32, -0.26][j] * (gr % 2 ? 1 : -1), l, r * (1 - 0.18 * j), r * (0.86 - 0.18 * j), d, gr + j, 0.4); d += l; if (j < 2) bourgeon(q, a + (j ? -0.75 : 0.75) * (gr % 2 ? 1 : -1), 0.105 - 0.01 * j, quand(d)); }
+    grappe(q, a, 0.155, quand(d));
   };
   // La maîtresse branche, nœud par nœud : [écart, hauteur, renflement, ce qui y pousse...]. Rien ne s'y répète
-  // m : moignon, r : rameau court, R : rameau long, f : feuille, t : brindille nue, g : les glands ; puis l'angle depuis la branche (positif vers le haut) et la longueur
-  const COURTE = [[0.27, -0.030, 0.35, ['m', 1.25, 0.07]], [0.15, 0.010, 0.1, ['r', -1.0, 0.12, 2]], [0.37, 0.060, 0, ['f', 1.15, 0.30], ['t', -0.8, 0.10]], [0.36, -0.045, 0.3, ['g']], [0.17, 0.035, 0, ['f', 0.65, 0.19]], [0.15, 0.045, 0.15, ['f', -1.05, 0.25]], [0.31, -0.020, 0.2, ['R', 0.95, 0.26]], [0.30, 0.035, 0]];
-  const LONGUE = [[0.37, -0.050, 0.22, ['m', 1.15, 0.10]], [0.13, 0.005, 0.1, ['r', -1.45, 0.13, 2]], [0.35, 0.075, 0, ['f', 1.20, 0.33]], [0.12, 0.030, 0.2, ['f', -1.25, 0.17], ['t', 0.7, 0.13]], [0.35, -0.070, 0.40, ['t', 1.5, 0.17]], [0.21, 0.015, 0, ['r', -1.15, 0.10, 1]], [0.16, 0.060, 0.1, ['f', 0.55, 0.20], ['f', 1.45, 0.29]], [0.47, -0.015, 0.25, ['g']], [0.19, 0.060, 0, derriere ? ['t', 1.1, 0.09] : ['f', 1.35, 0.32]], [0.11, 0.045, 0.1, ['f', -0.8, 0.26]], [0.40, -0.050, 0.5, ['m', -1.2, 0.06], ['t', 0.9, 0.11]], [0.19, 0.000, 0.1, ['R', derriere ? 0.30 : 0.75, 0.25]], [0.29, 0.050, 0, ['f', -1.1, 0.21]], [0.32, 0.010, 0]];
+  // m : moignon, r : rameau court, R : rameau long, f : feuille, t : brindille nue, b : jeune rameau à bourgeons ; puis l'angle depuis la branche (positif vers le haut) et la longueur
+  const COURTE = [[0.27, -0.030, 0.35, ['m', 1.25, 0.07]], [0.15, 0.010, 0.1, ['r', -1.0, 0.12, 2]], [0.37, 0.060, 0, ['f', 1.15, 0.30], ['t', -0.8, 0.10]], [0.36, -0.045, 0.3, ['b', -1.05, 0.21]], [0.17, 0.035, 0, ['f', 0.65, 0.19]], [0.15, 0.045, 0.15, ['f', -1.05, 0.25]], [0.31, -0.020, 0.2, ['R', 0.95, 0.26]], [0.30, 0.035, 0]];
+  const LONGUE = [[0.37, -0.050, 0.22, ['m', 1.15, 0.10]], [0.13, 0.005, 0.1, ['r', -1.45, 0.13, 2]], [0.35, 0.075, 0, ['f', 1.20, 0.33]], [0.12, 0.030, 0.2, ['f', -1.25, 0.17], ['t', 0.7, 0.13]], [0.35, -0.070, 0.40, ['t', 1.5, 0.17]], [0.21, 0.015, 0, ['r', -1.15, 0.10, 1]], [0.16, 0.060, 0.1, ['f', 0.55, 0.20], ['f', 1.45, 0.29]], [0.47, -0.015, 0.25, ['b', -1.0, 0.30], ['b', derriere ? 1.75 : 1.5, 0.13]], [0.19, 0.060, 0, derriere ? ['t', 1.1, 0.09] : ['f', 1.35, 0.32]], [0.11, 0.045, 0.1, ['f', -0.8, 0.26]], [0.40, -0.050, 0.5, ['m', -1.2, 0.06], ['t', 0.9, 0.11]], [0.19, 0.000, 0.1, ['R', derriere ? 0.30 : 0.75, 0.25]], [0.29, 0.050, 0, ['f', -1.1, 0.21]], [0.32, 0.010, 0]];
   const RALLONGE = [[0.36, -0.035, 0.3, ['r', -0.85, 0.17, 2]], [0.20, 0.050, 0, ['f', 0.95, 0.24]], [0.30, 0.000, 0.2, ['f', -1.3, 0.30], ['t', 1.1, 0.12]]];
   const trajet = large < 2.6 ? COURTE : [...LONGUE], entier = bout - debut, somme = () => trajet.reduce((v, x) => v + x[0], 0);
   while (somme() + 0.5 < entier) trajet.splice(10, 0, ...RALLONGE);
@@ -116,14 +115,14 @@ export async function rameau(combien, poser, img, large, chemin, derriere) {
     const long = e * etire, fin = [p[0] + long, chemin(borne((d + long) / entier)) + dy, 0.05 * bruit(i * 1.3, 4, 1)], p0 = p, n = max(4, round(long / 0.030)), coude = 0.28 + 0.44 * alea(), sag = long * (0.03 + 0.11 * alea()) * (alea() < 0.5 ? -1 : 1); let q = p;
     for (let j = 1; j <= n; j++) { const v = j / n, f = min(v, 1 - v), w = [p0[0] + (fin[0] - p0[0]) * v + 0.012 * bruit(d * 9 + v * 4, 8, i) * min(1, f * 6), p0[1] + (fin[1] - p0[1]) * v + sag * min(v / coude, (1 - v) / (1 - coude)) + 0.013 * bruit(i * 5 + v * long * 17, 3, 9) * min(1, f * 5), p0[2] + (fin[2] - p0[2]) * v]; segment(q, w, rayon(d + long * (j - 1) / n), rayon(d + long * v), i * 0.5 + v * 0.5, quand(d + long * (j - 1) / n), quand(d + long * v)); q = w; }
     d += long; p = fin; const a = Math.atan2(fin[1] - p0[1], fin[0] - p0[0]) * 0.5, r = rayon(d) * 0.85, ne = quand(d);
-    pousses.forEach(([quoi, angle, l, nb], m) => { const gr = i * 3 + m + 2, cap = a + angle; if (quoi === 'f') seule(p, cap, l, ne); else if (quoi === 'r') rameauCourt(p, cap, r * 0.52, l, nb, d, gr); else if (quoi === 'R') rameauLong(p, cap, r * 0.66, l, d, gr); else if (quoi === 'm') moignon(p, cap, r * 0.55, l, d, gr); else if (quoi === 't') brindille(p, cap, l, d, gr); else deuxGlands(p, ne); });
+    pousses.forEach(([quoi, angle, l, nb], m) => { const gr = i * 3 + m + 2, cap = a + angle; if (quoi === 'f') seule(p, cap, l, ne); else if (quoi === 'r') rameauCourt(p, cap, r * 0.52, l, nb, d, gr); else if (quoi === 'R') rameauLong(p, cap, r * 0.66, l, d, gr); else if (quoi === 'm') moignon(p, cap, r * 0.55, l, d, gr); else if (quoi === 't') brindille(p, cap, l, d, gr); else jeune(p, cap, r * 0.46, l, d, gr); });
   });
-  const part = 0.075 * 3.3 / large; // les deux glands, un peu mieux servis que le reste
+  const part = 0.125 * 3.3 / large; // les bourgeons, un peu mieux servis que le reste
   const tirer = () => {
     if (alea() < part) {
-      const o = glands[alea() < 0.46 ? 0 : 1], [p, n, c, lisse] = gland(alea), m = [0, 1, 2].map((i) => o.X[i] * n[0] + o.Y[i] * n[1] + o.Z[i] * n[2]);
+      const w = alea() * masse, o = bourgeons.find((b) => b.masse >= w) || bourgeons[0], [p, n, c] = ecusson(alea), m = [0, 1, 2].map((i) => o.X[i] * n[0] + o.Y[i] * n[1] + o.Z[i] * n[2]);
       if (m[2] < -0.15) return null;
-      return [...[0, 1, 2].map((i) => o.q[i] + o.taille * (o.X[i] * p[0] + o.Y[i] * (p[1] - 0.285) + o.Z[i] * p[2])), ...m, lisse ? c * (0.15 + 0.85 * doux(0.12, 0.62, m[2])) : c, ...o.q, 2 + o.ne + 0.05 * borne(0.3 - p[1])]; // il gonfle depuis son attache, la cupule d'abord ; le contour de la noix se marque
+      return [...[0, 1, 2].map((i) => o.q[i] + o.taille * (o.X[i] * p[0] + o.Y[i] * p[1] + o.Z[i] * p[2])), ...m, c * (0.05 + 0.95 * doux(0.22, 0.66, m[2])), ...o.q, 2 + o.ne + 0.03 * p[1]];
     }
     if (alea() < 0.36) { // le bois : côtes en long, lenticelles claires
       const v = alea() * total; let g = 0, d = bois.length - 1; while (g < d) { const m = (g + d) >> 1; if (bois[m][4] < v) g = m + 1; else d = m; }
