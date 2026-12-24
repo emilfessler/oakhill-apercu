@@ -6,14 +6,13 @@
   <title data-fr="OakHill Asset Management SA — Genève, Suisse">OakHill Asset Management SA — Geneva, Switzerland</title>
   <meta name="description" content="OakHill Asset Management SA is an independent Swiss asset manager based in Geneva, regulated by FINMA through SO-FIT. Discretionary, advisory and personalised mandates for private clients and institutions.">
   <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#000">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     // Ouverture : à l'arrivée et au rechargement, pas en revenant d'une autre page du site ni si l'on préfère moins d'animations.
     (function (d) {
       d.classList.add('avec-js'); // avant le premier affichage : le menu mobile ne clignote pas
       try { if (localStorage.getItem('langue') === 'fr') { d.classList.add('traduit'); setTimeout(function () { d.classList.remove('traduit'); }, 1500); } } catch (e) {} // la page attend sa traduction plutôt que de changer de langue sous les yeux
-      d.dataset.variante = 'penombre'; d.dataset.matiere = 'grain'; // la scène de cette version : le chêne en grains
       var n = performance.getEntriesByType('navigation')[0], t = n ? n.type : '';
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || t === 'back_forward' || location.hash || (t === 'navigate' && document.referrer.indexOf(location.origin + '/') === 0)) return;
       d.classList.add('ouverture');
@@ -25,12 +24,12 @@
   <!-- Provisoire : Newsreader (licence libre OFL) vient de Google Fonts. À héberger avec le site avant la mise en ligne. -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..400&amp;display=swap">
-  <link rel="modulepreload" href="vendor/three/three.module.min.js">
+  <link rel="preload" href="assets/coupe.webp" as="image" type="image/webp">
 </head>
 <body>
   <a class="saut" href="#contenu" data-fr="Aller au contenu">Skip to content</a>
   <button class="passer" type="button" data-fr="Passer">Skip</button>
-  <header class="tete">
+  <header class="tete noire">
     <a class="logo" href="#contenu"><img src="assets/logo-oak-hill.png" width="95" height="67" alt="OakHill Asset Management"></a>
     <button class="bascule" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="menu" id="menu" aria-label="Main">
@@ -51,21 +50,13 @@
   </header>
 
   <main id="contenu" tabindex="-1">
-    <div class="hero">
+    <div class="hero noir">
     <section class="intro trio">
       <h1 class="serif leger"><span data-fr="Agilité">Agility</span> <span data-fr="Intégrité">Integrity</span> <span data-fr="Continuité">Continuity</span></h1>
     </section>
 
-    <section class="cadre" id="cadre" aria-label="Geneva, Switzerland">
-      <div class="scene">
-        <canvas id="scene" role="img" aria-label="A tall paper-folded oak in silhouette on a dark ridge, under a pale blue sky, with red, orange and gold light on the grassy slopes in front" data-fr-label="Un grand chêne en papier plié, en silhouette sur une crête sombre, sous un ciel bleu délavé ; une lumière rouge, orange et dorée éclaire l’herbe des versants au premier plan"></canvas>
-        <noscript><style>#scene { display: none; }</style><img src="assets/grain.webp" alt="A tall paper-folded oak in black and white, standing between two hills"></noscript>
-      </div>
-      <div class="lieu">
-        <span data-fr="Genève">Geneva</span>
-        <time id="heure"></time>
-        <span data-fr="(Suisse)">(Switzerland)</span>
-      </div>
+    <section class="cadre" id="cadre">
+      <div class="scene" id="coupe" role="img" aria-label="A cross-section of an oak trunk, its growth rings drawn in white points on black, the bark turning to dust on the right" data-fr-label="La coupe d’un tronc de chêne : ses cernes dessinés en points blancs sur fond noir, l’écorce qui part en poussière à droite"><img src="assets/coupe.webp" width="1024" height="1024" alt=""></div>
     </section>
     </div>
 
@@ -138,7 +129,7 @@
     </div>
   </footer>
   <script type="module" src="commun.js"></script>
-  <script type="module" src="scene.js"></script>
+  <script type="module" src="coupe.js"></script>
   <script type="module" src="accueil.js"></script>
   <script type="module" src="prestations.js"></script>
   <script type="module" src="visuels.js"></script>

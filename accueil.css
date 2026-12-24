@@ -716,3 +716,30 @@ main:focus { outline: none; }
   .empreinte figure img { top: calc(49% - var(--tete) / 2); right: calc(50% - var(--tete) * 0.385); }
   .empreinte figure::after { display: block; background: linear-gradient(transparent 80%, var(--color-nuit)); }
 }
+
+/* Accueil, d'après la maquette : la coupe de chêne en points blancs, plus grande que l'écran ; les trois mots descendent en escalier, trois pastilles tiennent aux cernes.
+   Tout l'écran est noir, en-tête compris ; l'image est aussi le secours de la scène */
+.noir { --noir: #000; --coupe: min(108.2vw, calc(1.6 * var(--hero))); --t-mots: min(8.33vw, 15vh); position: relative; z-index: 0; min-height: var(--hero); margin-top: calc(-1 * var(--tete)); padding-top: var(--tete); overflow: clip; background: var(--noir); color: var(--color-paper); }
+@supports (width: round(1px, 8px)) { .noir { --t-mots: round(min(8.33vw, 15svh), 8px); } } /* 120 sur 1440 */
+.noir .trio { position: static; }
+.noir .trio h1 { position: absolute; z-index: 2; inset: 0; display: block; font-size: var(--t-mots); line-height: 1; letter-spacing: -0.01em; }
+.noir .trio h1 > span { position: absolute; margin: 0; white-space: nowrap; transform: translateY(-0.75em); } /* top : la ligne de base */
+.noir .trio h1 > :nth-child(1) { left: var(--marge); top: max(23.7%, calc(var(--tete) + 0.72em)); } /* sous le logo, sans jamais le toucher */
+.noir .trio h1 > :nth-child(2) { left: 0; right: 0; width: fit-content; margin-inline: auto; top: 58.4%; } /* toujours au centre */
+.noir .trio h1 > :nth-child(3) { right: var(--marge-d); top: 90.9%; } /* sous « Contact us » */
+.noir .cadre { position: static; background: none; }
+.noir .scene { inset: 0; overflow: visible; }
+.noir .scene img { position: absolute; left: calc(50.2% - var(--coupe) * 0.481); top: 19.3%; width: var(--coupe); height: var(--coupe); max-width: none; filter: invert(1) brightness(0.4); mix-blend-mode: screen; } /* assombrie : les mots se lisent par-dessus */
+.avec-js .noir .scene img { animation: lever 600ms 2500ms ease backwards; } /* seulement si la scène n'a pas démarré */
+.noir .scene.vive img { visibility: hidden; }
+.noir .scene canvas, .ouverture .noir .scene canvas { position: absolute; z-index: 1; inset: 0; opacity: 0; transition: opacity 700ms ease; pointer-events: none; }
+.noir .scene canvas.la, .ouverture .noir .scene canvas.la { opacity: 1; }
+.tete.noire { background: transparent; color: var(--color-paper); }
+.tete.noire:is(.posee, :has(.menu.ouvert)) { background: #000; }
+.tete.noire .logo img { filter: brightness(0) invert(1); }
+.avec-js .tete.noire .menu.ouvert { color: inherit; }
+@media (max-width: 62rem) { .avec-js .tete.noire .menu { background: #000; } }
+@media (max-width: 62rem) and (orientation: portrait) { .noir { --t-mots: 11vw; --t-mots: round(11vw, 8px); } }
+@media (max-width: 48rem) and (orientation: portrait) {
+  .noir { --coupe: 176vw; --t-mots: 16vw; --t-mots: round(16vw, 8px); }
+}
