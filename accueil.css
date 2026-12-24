@@ -674,6 +674,10 @@ main:focus { outline: none; }
 .feuille.haute { top: calc(var(--feuille) * 0.134); left: calc(100% - var(--feuille) * 0.342); }
 .feuille.haute img { transform: rotate(-150deg); }
 .feuille.basse { top: calc(100% - var(--feuille) * 0.296); left: calc(var(--feuille) * 0.217); }
+.rameau { position: absolute; z-index: 1; left: 0; right: 0; top: 0; bottom: -8%; pointer-events: none; } /* la branche traverse le cadre en diagonale, sous les titres ; elle dépasse un peu en bas */
+.rameau canvas { display: block; width: 100%; height: 100%; }
+.rameau ~ .feuille { display: none; } /* les deux feuilles des coins : le secours, sans WebGL */
+@media (prefers-reduced-motion: reduce) { .avec-js .vitrine .plateau { padding-bottom: max(280px, 32vw); } .rameau { top: auto; bottom: 0; height: max(280px, 32vw); } } /* la liste est fixe : la branche passe dessous */
 @supports (width: round(1px, 8px)) {
   .titres { --actif: round(down, min(10vw, 22svh, 240px), 8px); --repos: round(min(5.56vw, 12svh, 136px), 8px); --pas: round(min(max(11.67vw, 13svh), 19svh), 8px); line-height: round(1.1em, 8px); }
   .feuille { --feuille: round(clamp(152px, max(208px, 30.14vw), min(600px, 48.5svh)), 8px); }
@@ -686,6 +690,7 @@ main:focus { outline: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .avec-js .vitrine { --relais: round(36svh, 8px); height: calc(100svh + 5.2 * 36svh); height: calc(100svh + 5 * var(--relais)); }
+  .avec-js .vitrine[data-pousse="3"] { --pousse: round(104svh, 8px); height: calc(100svh + 5 * var(--relais) + var(--pousse)); } /* un titre s'attarde le temps que sa branche pousse */
   .avec-js .vitrine .plateau { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; }
   .avec-js .titres { position: absolute; z-index: auto; inset: 0; display: block; font-size: var(--actif); line-height: 1; }
   .avec-js .titres li { position: absolute; top: 0; left: 50%; width: max-content; }
@@ -693,6 +698,8 @@ main:focus { outline: none; }
   .avec-js .titres a:hover { color: color-mix(in srgb, var(--color-vert) max(var(--lueur, 0%), 55%), #dfdfdf); }
   .avec-js .titres a:focus-visible { outline-offset: 0; }
   :root:has(.tete:not(.range)) .tenue h2 { transform: translateY(var(--tete)); } /* l'en-tête revient : l'intitulé lui laisse la place */
+  .feuille.haute { transition: translate 260ms var(--ease-out); }
+  :root:has(.tete:not(.range)) .tenue[data-pousse="tout"] .feuille.haute { translate: 0 calc(var(--tete) * 0.75); } /* et la branche du haut aussi */
 }
 @media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
   .avec-js .titres li { width: calc(100vw - 2 * var(--marge)); text-wrap: balance; }
