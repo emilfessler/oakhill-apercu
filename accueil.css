@@ -18,6 +18,7 @@
   --color-charbon: #232222; --color-braise: #3b3939;
 
   --t-affiche: clamp(2.5rem, 4.445vw, 6rem);    /* 64 sur 1440 */
+  --t-chiffre: clamp(4rem, 6.8vw, 9.5rem);      /* 98 */
   --t-grand: clamp(2.25rem, 3.89vw, 5rem);      /* 56 */
   --t-titre: clamp(2rem, 3.056vw, 4rem);        /* 44 */
   --t-lead: clamp(1.5rem, 2.5vw, 3.25rem);      /* 36 */
@@ -97,12 +98,12 @@ h3 { font-size: var(--t-nom); font-weight: 500; line-height: 1.4; }
 .ouverture .scene canvas { position: fixed; z-index: var(--z-ouverture); inset: 0; pointer-events: none; opacity: 0; transition: opacity 1100ms ease; }
 .ouverture.prete .scene canvas { opacity: 1; }
 .ouverture .cadre { background: transparent; }
+:root:not(.ouverture) .scene { overflow: clip; } /* au défilement, la toile glisse derrière le bord du cadre */
 .ouverture:not(.habille) :is(.tete, .intro > *, .lieu, .bloc, .planche, .pied) { opacity: 0; }
 .ouverture .passer { display: block; position: fixed; z-index: calc(var(--z-ouverture) + 1); right: var(--marge); bottom: 16px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-on-scene); cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s 200ms, transform 160ms var(--ease-out); }
 .ouverture.prete:not(.habille, .passe) .passer { opacity: 1; visibility: visible; transition: opacity 500ms 600ms ease, visibility 0s 600ms, transform 160ms var(--ease-out); }
-.habille :is(.tete, .intro > *) { animation: arrive var(--dur-arrive) var(--ease-out) backwards; }
-.habille .intro h1 { animation-delay: 70ms; }
-.habille .intro p { animation-delay: 140ms; }
+/* Le texte du haut, lui, s'écrit : voir mouvement.js */
+.habille .tete { animation: arrive var(--dur-arrive) var(--ease-out) backwards; }
 .ouverture .lieu { opacity: 0; }
 .habille:not(.ouverture) .lieu { animation: lever 500ms ease backwards; }
 @keyframes lever { from { opacity: 0; } }
@@ -111,15 +112,20 @@ h3 { font-size: var(--t-nom); font-weight: 500; line-height: 1.4; }
 /* Entrées : jouées par mouvement.js, qui pose et retire « attente » */
 .attente { opacity: 0; }
 @media print { .attente { opacity: 1; } }
-.bord { display: block; overflow: clip; margin-block: -0.16em; padding-block: 0.16em; }
-.ligne { display: block; }
-h2:has(> .bord) { display: grid; } /* en grille, les marges négatives ne fusionnent pas : même hauteur qu’avant le découpage */
+.attend .page > :first-child :is(h1, .chapo) { opacity: 0; }
+.mot, .monte { display: inline-block; }
+.mot { clip-path: inset(calc(50% - 0.64em) -0.12em); } /* le bord derrière lequel la ligne monte */
+.monte { position: relative; }
+.fixe, .fixe .monte { display: inline; clip-path: none; }
+.monte::after { content: ""; position: absolute; top: calc(50% - 0.46em); left: -0.03em; right: -0.03em; height: 0.98em; background: currentColor; opacity: 0.2; clip-path: inset(0 100% 0 0); pointer-events: none; }
+.serif .monte::after { top: calc(50% - 0.55em); } /* la ligne de base du serif est plus haute dans sa boîte */
 
 /* Énoncé et chiffres */
 .phrase { max-width: 23.75em; font-size: var(--t-phrase); line-height: 1.25; }
-.chiffres { display: flex; justify-content: space-between; gap: 32px 24px; margin: 48px 0 0; }
-.chiffres div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
-.chiffres dd { font: 400 var(--t-grand)/1.143 var(--font-serif); }
+.chiffres { display: flex; justify-content: space-between; gap: 32px 24px; margin: clamp(88px, 8.6vw, 200px) 0 0; } /* la phrase et les chiffres sont deux temps : un vrai blanc entre les deux */
+.chiffres div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; }
+.chiffres dd { font: 400 var(--t-chiffre)/0.86 var(--font-serif); letter-spacing: -0.02em; margin-bottom: -0.12em; } /* ligne courte : la légende se tient juste sous le chiffre */
+@media (max-width: 1100px) { .chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Cartes, tuiles et boutons : les mêmes partout */
 .carte { position: relative; display: flex; flex-direction: column; padding: var(--creux); border-radius: var(--rayon); background: var(--color-carte); color: var(--color-ink); }
@@ -154,6 +160,16 @@ h2:has(> .bord) { display: grid; } /* en grille, les marges négatives ne fusion
 .piste::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(var(--color-vert), var(--color-vert)) 0 / calc(18.7% + 81.3% * var(--p)) 100% no-repeat var(--color-piste); }
 .piste::-webkit-slider-thumb { appearance: none; width: 18.7%; height: 4px; }
 .piste::-moz-range-thumb { width: 60px; height: 4px; border: 0; background: none; }
+
+/* Équipe sur l'accueil : le titre à gauche, l'image en points sort du noir à droite */
+.alliance { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-height: max(560px, min(59.6vw, 100svh)); padding-block: clamp(32px, 2.95vw, 68px) clamp(32px, 3.2vw, 74px); overflow: clip; }
+.alliance > :not(figure) { position: relative; z-index: 1; grid-column: 1; }
+.alliance > h2 { max-width: 13.84em; margin-top: 9px; font-size: clamp(2.25rem, 3.334vw, 4.75rem); line-height: 1.334; }
+.alliance > .btn { justify-self: start; min-width: 250px; background: var(--color-paper); color: var(--color-ink); font-size: clamp(1.25rem, 1.806vw, 1.75rem); line-height: 1.2; }
+.alliance > figure { grid-area: auto; position: absolute; inset: 0 0 0 36%; margin: 0; overflow: clip; }
+.alliance :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.vive img { visibility: hidden; }
+.alliance figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-nuit) 2%, transparent 24%); }
 
 /* Équipe : carrousel à bord perdu, le portrait du centre est allumé */
 .titre { display: flex; align-items: flex-end; gap: 24px; }
@@ -353,6 +369,7 @@ main:focus { outline: none; }
   .avant:not([aria-disabled="true"]):hover svg { transform: translateX(-2px); }
   .apres:not([aria-disabled="true"]):hover svg { transform: translateX(2px); }
   .partenaires a:hover { background: var(--color-tuile); }
+  .alliance > .btn:hover { background: var(--color-carte); }
   .fleches button:not([aria-disabled="true"]):hover { background: var(--color-braise); }
   .avec-js .equipe li:not(.actif):hover img { opacity: 0.75; }
   .acces a:hover { background: var(--color-profond); color: var(--color-paper); }
@@ -431,13 +448,18 @@ main:focus { outline: none; }
   .bloc > h1 + .chapo { margin-top: 24px; }
   .bloc > .vers { justify-self: start; margin-top: 16px; }
   .acces, .membres { margin-top: 32px; }
+  .alliance { min-height: 0; grid-template-rows: none; }
+  .alliance > h2 { margin-top: 4px; font-size: 2rem; line-height: 1.25; }
+  .alliance > figure { position: relative; inset: auto; aspect-ratio: 1.08; margin: 8px calc(-1 * var(--marge)) 0; }
+  .alliance figure::after { background: linear-gradient(var(--color-nuit), transparent 24%, transparent 82%, var(--color-nuit)); }
+  .alliance > .btn { justify-self: stretch; margin-top: 8px; }
   .membres { grid-template-columns: minmax(0, 1fr); }
   .suivant { grid-template-columns: minmax(0, 1fr) auto; padding-block: 32px; }
   .suivant .sourd { grid-column: 1 / -1; }
   .contact address { margin-top: 24px; }
   .equipe { --portrait: min(80vw, 340px); }
   .parcours { font-size: 0.9375rem; line-height: 1.4; }
-  .chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
+  .chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 72px; }
   .suite { grid-template-columns: minmax(0, 1fr); }
   .principes, .equipe, .mandats, .etapes, .volets, .partenaires, .garanties { margin-top: 32px; }
   .mandats summary { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding: 20px 76px 20px var(--creux); }
@@ -464,6 +486,87 @@ main:focus { outline: none; }
   .points { height: 78vw; object-fit: cover; object-position: 33% 50%; }
 }
 
+/* Accueil, maquette « Avant harmonisation » : trois mots sur une ligne, quatre signes, la grande liste et le relief du pied */
+.leger { font-weight: 300; }
+.alliance > .leger { max-width: 11.6em; }
+.trio { display: block; padding: clamp(72px, 10.9vw, 238px) var(--marge) clamp(0px, 1.1vw, 24px); }
+/* L'en-tête et la hero remplissent exactement l'écran : les mots gardent leur taille, le chêne prend le reste (un tiers dépasse du cadre) */
+.hero { --tete: 96px; display: flex; flex-direction: column; min-height: max(480px, 100vh - var(--tete)); min-height: max(480px, 100svh - var(--tete)); } /* téléphone couché : jamais moins de 480 px, sinon l'image passerait sur les mots */
+.hero .trio { flex: 0.34 0 auto; width: 100%; padding-top: clamp(24px, min(10.9vw, 9vh), 238px); }
+.hero .cadre { flex: 0.66 0 0; height: auto; margin-top: 0; }
+.hero .scene { top: -51.5%; }
+.trio h1 { display: grid; grid-template-columns: 30.2% auto 1fr; } /* « Integrity » se tient au-dessus du chêne */
+.trio h1 span { line-height: inherit; }
+.trio h1 > :last-child { justify-self: end; }
+
+.signes { --retrait: calc(var(--marge) + 8.75vw); padding-block: 3.6vw clamp(24px, 2.2vw, 44px); }
+.signes > h2 { grid-column: 1 / -1; margin-left: calc(var(--retrait) - var(--marge)); font-weight: 500; line-height: 1.09; letter-spacing: -0.025em; }
+.signes .principes { grid-auto-columns: 22.57vw; gap: 1.39vw; margin-top: clamp(28px, 3.3vw, 72px); padding-left: var(--retrait); scroll-padding-left: var(--retrait); }
+.signes .principes li { display: grid; grid-template-columns: 2.25em minmax(0, 1fr); align-content: start; min-height: 0; overflow: visible; font-size: var(--t-nom); }
+.signe { grid-column: 1 / -1; width: 100%; height: auto; margin-bottom: clamp(16px, 1.39vw, 28px); }
+.signe .v { fill: var(--color-vert); } .signe .b { fill: var(--color-paper); } .signe .m { fill: var(--color-menthe); } .signe .g { fill: var(--color-voile); }
+.signes .num { margin: 0; padding: 0; background: none; color: var(--color-vert); font-size: inherit; font-weight: 500; line-height: 1.4; }
+.signes h3 { margin: 0; }
+.signes .principes p { grid-column: 2; margin: 8px 0 0; color: var(--color-muted); font-size: var(--t-texte); text-wrap: pretty; }
+.signes .piste { width: auto; margin: 8px 0 0 calc(var(--retrait) - var(--marge)); }
+
+.prestations { padding-block: clamp(32px, 2.5vw, 56px) clamp(64px, 8.6vw, 190px); }
+.prestations > h2 { grid-column: 1 / -1; font-size: var(--t-nom); font-weight: 500; line-height: 1.4; }
+.lignes { /* la plus longue ligne va d'une marge à l'autre */ margin-top: clamp(20px, 2.4vw, 56px); font-size: min((100vw - 2 * var(--marge)) / 13.2, 9.5rem); line-height: 1.068; white-space: nowrap; }
+.lignes:lang(fr) { font-size: min((100vw - 2 * var(--marge)) / 14.75, 8.9rem); line-height: 1.14; }
+.lignes li:nth-child(even) { text-align: right; }
+.lignes a { position: relative; display: inline-block; color: var(--color-nuit-doux); text-decoration: none; transition: color 260ms ease; }
+.lignes a::after { content: ""; position: absolute; top: calc(50% - 0.27em); left: calc(100% + 0.17em); width: 0.64em; height: 0.64em; border-radius: 50%; background: var(--color-trait); opacity: 0; transform: scale(0.7); transition: opacity 160ms ease, transform 160ms var(--ease-out); }
+.lignes li:nth-child(even) a::after { left: auto; right: calc(100% + 0.17em); } /* à droite, le point passe devant : il ne sort pas de la page */
+.lignes li:nth-child(5) a::after { display: none; } /* la plus longue va d'un bord à l'autre : la couleur suffit */
+.lignes .lue { color: var(--color-vert); }
+.lignes .lue::after { opacity: 1; transform: none; transition-duration: 260ms, 320ms; }
+/* En très grand : les titres passent un par un au défilement, sous l'intitulé qui reste en haut */
+.defile { display: block; padding-block: 0 24vh; padding-block: 0 24svh; }
+.defile > h2 { position: sticky; z-index: 1; top: 0; margin-inline: calc(-1 * var(--marge)); padding: clamp(24px, 2.5vw, 56px) var(--marge) 104px; background: linear-gradient(var(--color-paper) 34%, transparent); pointer-events: none; transition: top 260ms var(--ease-out); }
+:root:has(.tete:not(.range)) .defile > h2 { top: 95px; } /* l'en-tête revient : l'intitulé lui laisse la place */
+.defile .lignes, .defile .lignes:lang(fr) { display: grid; gap: 0.5em; margin-top: 10vh; margin-top: 10svh; font-size: min(10.8vw, 13.5rem); line-height: 0.98; white-space: normal; text-wrap: balance; }
+.defile .lignes li { scroll-margin-block: 30vh; }
+.defile .lignes a::after, .defile .lignes li:nth-child(even) a::before { content: ""; display: inline; position: absolute; inset: auto; width: 0.5em; height: 0.5em; margin: 0.31em 0 0 0.16em; border-radius: 50%; background: var(--color-trait); opacity: 0; transform: scale(0.7); transition: opacity 160ms ease, transform 160ms var(--ease-out); }
+.defile .lignes li:nth-child(even) a::before { margin-left: -0.64em; }
+.defile .lignes li:nth-child(even) a::after { display: none; }
+.defile .lignes .lue::after, .defile .lignes li:nth-child(even) .lue::before { opacity: 1; transform: none; transition-duration: 260ms, 320ms; }
+
+.texture { overflow: clip; }
+.relief { position: absolute; inset: 0; overflow: clip; }
+.relief img { position: absolute; top: -10%; width: 100%; height: 110%; object-fit: cover; object-position: 50% 0; }
+.relief::after { content: ""; position: absolute; inset: 0; background: rgb(22 22 22 / 0.76); }
+.relief canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vivante img { visibility: hidden; } .vivante::after { display: none; } /* l'herbe 3D porte déjà sa pénombre */
+.texture .bloc { position: relative; padding-top: calc(45.85vw + 4px); }
+/* La place du point, pour qu'il ne sorte jamais de l'écran ni ne passe à la ligne */
+.defile:not(.cours) .lignes li:nth-child(even) { padding-left: 0.64em; }
+.defile:not(.cours) .lignes li:nth-child(odd) { padding-right: 0.66em; text-wrap: wrap; }
+.defile:not(.cours) .lignes li:nth-child(5) a::after { display: inline; }
+/* Chandeliers : le graphique reste derrière les titres, la bougie remplace le point */
+.cours { position: relative; }
+.cours > .lignes { position: relative; }
+.bougies { position: absolute; inset: 0; pointer-events: none; }
+.bougies canvas { --hausse: color-mix(in srgb, var(--color-vert) 16%, var(--color-paper)); --baisse: color-mix(in srgb, var(--color-ink) 9%, var(--color-paper)); --vive: var(--color-menthe); position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100svh; }
+.cours .lignes a::after, .cours .lignes li:nth-child(even) a::before { width: 0.27em; height: 1.02em; margin: -0.03em 0 0 0.2em; border-radius: 0; background: linear-gradient(var(--color-vert) 0 0) 50% 0 / max(2px, 0.022em) 100% no-repeat, linear-gradient(var(--color-vert) 0 0) 0 42% / 100% 56% no-repeat; transform: scaleY(0.25); transform-origin: 50% 80%; }
+.cours .lignes li:nth-child(even) a::before { margin-left: -0.47em; }
+.cours .lignes li:nth-child(5) a::after { display: inline; } /* sur deux lignes, elle a la place */
+.cours .lignes li:nth-child(even) { padding-left: 0.47em; } /* la place de la bougie */
+.cours .lignes li:nth-child(odd) { padding-right: 0.47em; text-wrap: wrap; } /* équilibrées, les lignes repoussent parfois la bougie en dessous */
+@media (max-width: 62rem) { .hero { --tete: 95px; } }
+@media (max-width: 62rem) { .signes .principes { grid-auto-columns: min(325px, 72vw); gap: 16px; } .signes { padding-block: 48px 24px; --retrait: var(--marge); } }
+@media (max-width: 48rem) {
+  .trio { padding-block: 32px 0; }
+  .hero .trio { padding-top: 24px; }
+  .trio h1 { grid-template-columns: minmax(0, 1fr); font-size: 3rem; line-height: 1.08; } /* même étagement que la liste */
+  .trio h1 > :nth-child(2) { justify-self: center; }
+  .lignes, .lignes:lang(fr) { font-size: 6.7vw; line-height: 1; }
+  .lignes a { padding-block: 0.36em; }
+  .defile .lignes, .defile .lignes:lang(fr) { gap: 1.3em; font-size: 12.4vw; }
+  .defile .lignes a { padding-block: 0; }
+  .texture .bloc { padding-top: 78vw; }
+}
+
 /* Moins d'animations : on garde les fondus, on retire les déplacements */
 @media (prefers-reduced-motion: reduce) {
   .habille * { animation: none; }
@@ -471,4 +574,6 @@ main:focus { outline: none; }
   :is(.btn, .bascule, .passer, .fleches button):active { transform: none !important; }
   .avec-js .menu, .avec-js .equipe li:not(.actif) :is(details, .fiche), .rond svg, .bouton svg, .fleches svg, .partenaires a:active { transform: none !important; }
   .mandats, .equipe { interpolate-size: numeric-only; }
+  .lignes a::after, .defile .lignes li a::before { transform: none; transition-property: opacity; }
+  .defile > h2 { transition: none; }
 }

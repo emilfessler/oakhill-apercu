@@ -11,6 +11,7 @@ const PLAN = {
   large: 18.8,       // largeur minimale vue : sur écran étroit, on élargit le champ
   pied: 0.42,      // place du collet, en part de la hauteur
   arbre: -4.6,     // le chêne, un peu à gauche de l'axe
+  defile: [6, 0.35], // au défilement : avancée, descente
 };
 const CIEL = ['#eaf0f1', '#e2e9ec', '#d8e2e6', '#cbd7dd']; // de l'horizon au zénith : un bleu délavé, presque uni
 const SOLEIL = 17;
@@ -120,21 +121,22 @@ function voute() {
 }
 
 export function penombre({ petit, largeur, hauteur }) {
-  const etroit = largeur / hauteur < 1.35, kx = etroit ? 0.56 : 1, k = petit ? 0.42 : 1, lg = petit ? 1.4 : 1;
+  const etroit = largeur / hauteur < 1.35, kx = etroit ? 0.56 : Math.max(1, largeur / hauteur / 2.6), // écran très large et bas : le vallon s'étire, les versants gardent leur sommet
+     k = petit ? 0.42 : 1, lg = petit ? 1.4 : 1;
   eclairage(kx);
   const sol = relief(kx), D = PLAN.distance, ciel = voute();
   // L'herbe éclairée, la crête noire, puis les brins tout proches (flous)
   const vallon = prairie(Math.round(96000 * k), (r) => {
-    const d = -5 + 27 * Math.pow(r(), 0.86), x = (r() - 0.5) * 2 * (Math.max(3, d) * 0.80 + 2.5) * (etroit ? 0.62 : 1);
+    const d = -5 + 27 * Math.pow(r(), 0.86), x = (r() - 0.5) * 2 * (Math.max(3, d) * 0.80 + 2.5) * (etroit ? 0.62 : kx);
     return [x, D - d];
   }, (r, n, x, z) => { const d = D - z; return [(0.016 + r() * 0.015) * lg * mix(0.9, 1.5, doux((d - 6) / 12)), 0.30 + 0.32 * n + Math.pow(r(), 2.2) * 0.60]; }, true, 11, sol);
   const crete = prairie(Math.round(32000 * k), (r) => {
-    const d = 20 + r() * 17, x = (r() - 0.5) * 2 * d * 0.78 * (etroit ? 0.62 : 1), p = Math.hypot(x - PLAN.arbre * kx, D - d);
+    const d = 20 + r() * 17, x = (r() - 0.5) * 2 * d * 0.78 * (etroit ? 0.62 : kx), p = Math.hypot(x - PLAN.arbre * kx, D - d);
     return r() < doux((p - 0.7) / 1.6) && [x, D - d];
   }, (r, n, x, z) => [(0.020 + r() * 0.018) * lg, (0.24 + 0.24 * n + Math.pow(r(), 3) * 0.55) * mix(0.55, 1, doux((Math.hypot(x - PLAN.arbre * kx, z) - 1) / 3))], false, 12, sol);
   const devant = prairie(petit ? 2600 : 5200, (r) => {
     const d = 2.6 + Math.pow(r(), 0.8) * 2.6, x = (r() - 0.5) * 2 * (d * 0.85 + 0.8);
-    return [x * (etroit ? 0.7 : 1), D - d];
+    return [x * (etroit ? 0.7 : kx), D - d];
   }, (r, n) => [0.010 + r() * 0.012, 0.30 + 0.24 * n + Math.pow(r(), 2.6) * 0.42], true, 13, sol);
   devant.traverse((o) => o.layers.set(1));
 
@@ -156,13 +158,14 @@ export function penombre({ petit, largeur, hauteur }) {
       soleil.position.set(-0.78, mix(0.16, 0.50, f), 0.42).multiplyScalar(44).add(soleil.target.position);
     },
     champ: (l, h) => Math.max(PLAN.haut, PLAN.large / (l / h)),
-    cadrer(camera, e, L, H, part, V) { // e : 0 = plan large du début, 1 = cadrage final
+    cadrer(camera, e, L, H, part, V, p = 0) { // e : 0 = plan large du début, 1 = cadrage final ; p : la page défile, l'objectif avance et se baisse un peu, les versants s'ouvrent devant le chêne
       const d = (D + 8) * Math.pow(D / (D + 8), e); // grossissement régulier : l'avancée n'accélère pas en arrivant
       camera.position.set(0, mix(PLAN.oeil + 0.5, PLAN.oeil, e), d);
       camera.lookAt(0, V * (0.5 - PLAN.pied) + mix(1.2, 0, e), 0);
+      camera.position.y -= PLAN.defile[1] * p; camera.position.z -= PLAN.defile[0] * p; // sans tourner : le chêne reste droit
       camera.fov = 2 * Math.atan(V / 2 / D) * 180 / Math.PI;
       camera.aspect = L / H; camera.updateProjectionMatrix();
-      devant.position.z = d - D; // l'herbe floue avance avec l'objectif
+      devant.position.z = camera.position.z - D; // l'herbe floue avance avec l'objectif
       ciel.material.uniforms.part.value = 1 - (1 - part) * 0.2925; // le dégradé suit le recadrage, sans à-coup
     },
   };

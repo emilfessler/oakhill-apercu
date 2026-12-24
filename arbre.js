@@ -856,6 +856,7 @@ export function creerArbre(canvas, { calme = false, cadre = null, ouverture = nu
 
   let L = 1, H = 1, hCadre = 1, rafale = 0, cible = 0, id = 0, avant = 0, visible = true;
   let entree = calme || ouverture ? 1 : 0;
+  let defile = 0, defileVise = 0, suivi = null, ombresPosees = false; // défilement de la page, de 0 à 1, suivi avec un peu d'inertie
   let film = ouverture && { t: 0, vitesse: 1, allure: 1, habille: false }, toileL = 0, toileH = 0;
   const t0 = performance.now();
 
@@ -892,7 +893,7 @@ export function creerArbre(canvas, { calme = false, cadre = null, ouverture = nu
     const ecart = t - avant;
     if (id && niveau < 2 && ecart > 34 && ecart < 200) { if (++lentes > 12) alleger(); } else if (ecart <= 34) lentes = Math.max(0, lentes - 1);
     id = 0;
-    const dt = Math.min(0.033, (t - avant) / 1000 || 0.016);
+    const dt = Math.min(0.033, Math.max(0.001, (t - avant) / 1000 || 0.016)); // l'heure de l'image peut précéder la demande : jamais de temps négatif
     avant = t;
     let actif = false;
     if (entree < 1) { entree = borne((t - t0) / 1300); actif = true; }
@@ -900,6 +901,13 @@ export function creerArbre(canvas, { calme = false, cadre = null, ouverture = nu
     rafale += (cible - rafale) * Math.min(1, dt * REGLAGES.vent.montee);
     if (cible > 0.004 || rafale > 0.004) actif = true; else rafale = cible = 0;
     uniformes.uVent.value = rafale * REGLAGES.vent.force; uniformes.uTemps.value = (t % 1e6) / 1000; uniformes.uEntree.value = entree;
+    if (!film && defile !== defileVise) {
+      defile = Math.abs(defileVise - defile) < 0.0004 ? defileVise : mix(defileVise, defile, Math.exp(-dt / 0.09));
+      if (suivi) suivi(defile);
+      if (defile !== defileVise) actif = true;
+    }
+    rendu.shadowMap.autoUpdate = !ombresPosees || !!film || rafale > 0 || entree < 1; // seule la caméra bouge : les ombres restent où elles sont
+    ombresPosees = !film;
     let x = 0, y = 0, approche = 1, expo = 1, vu = 0, zoom = 1; // vu : hauteur de scène montrée
     if (film) {
       actif = true;
@@ -925,7 +933,7 @@ export function creerArbre(canvas, { calme = false, cadre = null, ouverture = nu
     vu = vu || champVu(L, H);
     if (V) { // une seule passe : le ciel s'arrête de lui-même au bord du cadre
       const px = rendu.getPixelRatio(), x0 = Math.floor(x * px) / px, y0 = Math.floor(y * px) / px, l = Math.ceil((x + L) * px) / px - x0, h = Math.ceil((y + H) * px) / px - y0;
-      V.cadrer(camera, approche, L, H, hCadre / H, vu);
+      V.cadrer(camera, approche, L, H, hCadre / H, vu, defile);
       camera.setViewOffset(L, H, x0 - x, y + H - y0 - h, l, h); // la fraction de pixel que la fenêtre de rendu ne sait pas suivre
       V.border((y + hCadre - y0) / h, h * px);
       rendu.setViewport(x0, y0, l, h); rendu.setScissorTest(true); rendu.setScissor(x0, y0, l, h);
@@ -966,7 +974,7 @@ export function creerArbre(canvas, { calme = false, cadre = null, ouverture = nu
     rendu.setPixelRatio(niveau ? (niveau > 1 ? 0.8 : 1) : Math.min(devicePixelRatio || 1, petit ? 1.75 : 2));
     rendu.setSize(L, H, false);
     avantPlan.taille(Math.round(L * 0.75), Math.round(H * 0.75));
-    demander();
+    ombresPosees = false; demander();
   }
   new ResizeObserver(taille).observe(canvas.parentElement);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) demander(); }).observe(canvas);
@@ -976,6 +984,7 @@ export function creerArbre(canvas, { calme = false, cadre = null, ouverture = nu
 
   return {
     souffler(f) { if (!calme) { cible = Math.min(1, cible + f); demander(); } },
+    defiler(p, poser) { if (!calme) { defileVise = p; suivi = poser; demander(); } },
     passer() { if (film) { film.passe = true; demander(); } },
     aller(ms) { if (film) { film.t = ms; film.vitesse = 0; } }, // pour les réglages : fige l'ouverture à cet instant
     rendreMaintenant() { entree = 1; image(performance.now()); },

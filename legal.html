@@ -12,6 +12,9 @@
     (function (d) {
       d.classList.add('avec-js');
       try { if (localStorage.getItem('langue') === 'fr') { d.classList.add('traduit'); setTimeout(function () { d.classList.remove('traduit'); }, 1500); } } catch (e) {} // la page attend sa traduction plutôt que de changer de langue sous les yeux
+      var n = performance.getEntriesByType('navigation')[0];
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || (n && n.type === 'back_forward') || location.hash) return;
+      d.classList.add('attend'); setTimeout(function () { d.classList.remove('attend'); }, 1500); // le titre s'écrit à l'arrivée ; si le script tarde, il s'affiche
     })(document.documentElement);
   </script>
   <link rel="stylesheet" href="accueil.css">
@@ -71,5 +74,6 @@
     </div>
   </footer>
   <script type="module" src="commun.js"></script>
+  <script type="module" src="mouvement.js"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
   <!-- Provisoire : Newsreader (licence libre OFL) vient de Google Fonts. À héberger avec le site avant la mise en ligne. -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..400&amp;display=swap">
   <link rel="modulepreload" href="vendor/three/three.module.min.js">
 </head>
 <body>
@@ -51,9 +51,9 @@
   </header>
 
   <main id="contenu" tabindex="-1">
-    <section class="intro">
-      <h1><span class="fort" data-fr="Intégrité">Integrity</span><br><span class="serif" data-fr="Agilité">Agility</span> <span data-fr="Continuité">Continuity</span></h1>
-      <p data-fr="Un partenaire indépendant, libre d’agir entièrement dans votre intérêt">An independent partner, free to act entirely in your interest</p>
+    <div class="hero">
+    <section class="intro trio">
+      <h1 class="serif leger"><span data-fr="Agilité">Agility</span> <span data-fr="Intégrité">Integrity</span> <span data-fr="Continuité">Continuity</span></h1>
     </section>
 
     <section class="cadre" id="cadre" aria-label="Geneva, Switzerland">
@@ -67,6 +67,7 @@
         <span data-fr="(Suisse)">(Switzerland)</span>
       </div>
     </section>
+    </div>
 
     <section class="bloc enonce" aria-label="OakHill Asset Management">
       <p class="phrase"><span data-fr="Un gérant de fortune indépendant basé à Genève.">We are a boutique independent asset manager based in Geneva.</span> <span class="sourd" data-fr="En toute indépendance des banques dépositaires, des gérants de fonds et des analystes financiers.">With complete freedom from custodian banks, fund managers, and financial analysts.</span></p>
@@ -86,70 +87,41 @@
       </div>
     </section>
 
-    <section class="bloc" id="philosophy" aria-labelledby="t-philosophy">
-      <h2 class="petit" id="t-philosophy" data-fr="Activité &amp; philosophie">Business &amp; philosophy</h2>
+    <section class="bloc signes" id="philosophy" aria-labelledby="t-philosophy">
+      <h2 id="t-philosophy" data-fr="Activité &amp; philosophie">Business &amp; philosophy</h2>
       <ul class="principes" tabindex="0" aria-labelledby="t-philosophy">
-        <li class="carte"><span class="tuile"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5.1c-3.2 2-6.8 3.3-10.8 4v8c0 6.2 4.4 11.1 10.8 13.8 6.4-2.7 10.8-7.6 10.8-13.8v-8c-4-.7-7.6-2-10.8-4z"/><path d="M13.9 17.8l2.8 2.8 5.4-5.4"/></svg></span><h3 data-fr="Préservation du capital">Capital preservation</h3><p data-fr="Protéger votre patrimoine à travers les cycles de marché est l’objectif premier : les rendements absolus découlent d’une gestion prioritaire du risque.">Protecting your wealth across market cycles is the primary objective; absolute returns follow from managing risk first.</p><span class="num" aria-hidden="true">01</span></li>
-        <li class="carte sombre"><span class="tuile"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 18a13.1 13.1 0 1 0 26.2 0a13.1 13.1 0 1 0 -26.2 0z"/><path d="M24.8 11.2l-4 6.8.8 3.6-3.6-.8-6.8 4 4-6.8-.8-3.6 3.6.8z"/></svg></span><a class="bouton" href="regulatory.html" aria-label="Full independence: security and confidentiality" data-fr-label="Indépendance totale : sécurité et confidentialité"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></a><h3 data-fr="Indépendance totale">Full independence</h3><p data-fr="Pas de produits propriétaires, pas de rétrocessions. Vos actifs sont déposés auprès de la banque dépositaire de votre choix.">No proprietary products, no retrocessions. Your assets are held at the custodian bank of your choice.</p><span class="num" aria-hidden="true">02</span></li>
-        <li class="carte"><span class="tuile"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h4.3M14.7 9H31"/><path d="M9.3 9a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0z"/><path d="M5 18h16.3M26.7 18H31"/><path d="M21.3 18a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0z"/><path d="M5 27h9.3M19.7 27H31"/><path d="M14.3 27a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0z"/></svg></span><h3 data-fr="Gestion sur mesure">Tailor-made management</h3><p data-fr="Chaque mandat est conçu autour de votre horizon d’investissement, de votre tolérance au risque, de votre devise de référence et de vos contraintes spécifiques.">Every mandate is designed around your investment horizon, risk tolerance, reference currency, and specific constraints.</p><span class="num" aria-hidden="true">03</span></li>
-        <li class="carte"><span class="tuile"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 18C8.7 12.2 13 9 18 9s9.3 3.2 13.5 9C27.3 23.8 23 27 18 27s-9.3-3.2-13.5-9z"/><path d="M13.8 18a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0z"/></svg></span><h3 data-fr="Transparence en temps réel">Real-time transparency</h3><p data-fr="De l’ouverture à la clôture de chaque position, vous recevez un rapport à la fréquence que vous choisissez — avec une visibilité complète à chaque étape.">From the opening to the closing of each position, you receive reporting at the frequency you choose, with full visibility at every step.</p><span class="num" aria-hidden="true">04</span></li>
+        <li><svg class="signe" viewBox="0 0 325 325" aria-hidden="true"><rect class="v" width="325" height="325"/><circle class="b" cx="162.5" cy="162.5" r="162.5"/></svg><span class="num" aria-hidden="true">01</span><h3 data-fr="Préservation du capital">Capital preservation</h3><p data-fr="Protéger votre patrimoine à travers les cycles de marché est l’objectif premier : les rendements absolus découlent d’une gestion prioritaire du risque.">Protecting your wealth across market cycles is the primary objective; absolute returns follow from managing risk first.</p></li>
+        <li><svg class="signe" viewBox="0 0 325 325" aria-hidden="true"><rect width="325" height="325"/><circle class="b" cx="50" cy="50" r="25"/><circle class="b" cx="125" cy="50" r="25"/><circle class="b" cx="200" cy="50" r="25"/><circle class="b" cx="275" cy="50" r="25"/><circle class="b" cx="50" cy="125" r="25"/><circle class="b" cx="125" cy="125" r="25"/><circle class="m" cx="200" cy="125" r="25"/><circle class="b" cx="275" cy="125" r="25"/><circle class="b" cx="50" cy="200" r="25"/><circle class="b" cx="125" cy="200" r="25"/><circle class="b" cx="200" cy="200" r="25"/><circle class="b" cx="275" cy="200" r="25"/><circle class="b" cx="50" cy="275" r="25"/><circle class="b" cx="125" cy="275" r="25"/><circle class="b" cx="200" cy="275" r="25"/><circle class="b" cx="275" cy="275" r="25"/></svg><span class="num" aria-hidden="true">02</span><h3 data-fr="Indépendance totale">Full independence</h3><p data-fr="Pas de produits propriétaires, pas de rétrocessions. Vos actifs sont déposés auprès de la banque dépositaire de votre choix.">No proprietary products, no retrocessions. Your assets are held at the custodian bank of your choice.</p></li>
+        <li><svg class="signe" viewBox="0 0 325 325" aria-hidden="true"><rect class="g" width="325" height="325"/><g shape-rendering="crispEdges"><rect class="barre" y="0" width="325" height="65"/><rect class="barre v" y="65" width="130" height="65"/><rect class="barre" y="130" width="260" height="65"/><rect class="barre v" y="195" width="65" height="65"/><rect class="barre" y="260" width="195" height="65"/></g></svg><span class="num" aria-hidden="true">03</span><h3 data-fr="Gestion sur mesure">Tailor-made management</h3><p data-fr="Chaque mandat est conçu autour de votre horizon d’investissement, de votre tolérance au risque, de votre devise de référence et de vos contraintes spécifiques.">Every mandate is designed around your investment horizon, risk tolerance, reference currency, and specific constraints.</p></li>
+        <li><svg class="signe" viewBox="0 0 325 325" aria-hidden="true"><rect class="g" width="325" height="325"/><clipPath id="rond-droit"><circle class="d" cx="218.5" cy="162.5" r="106.5"/></clipPath><circle class="v l" cx="106.5" cy="162.5" r="106.5"/><circle class="d" cx="218.5" cy="162.5" r="106.5"/><g clip-path="url(#rond-droit)"><circle class="b l" cx="106.5" cy="162.5" r="106.5"/></g></svg><span class="num" aria-hidden="true">04</span><h3 data-fr="Transparence en temps réel">Real-time transparency</h3><p data-fr="De l’ouverture à la clôture de chaque position, vous recevez un rapport à la fréquence que vous choisissez — avec une visibilité complète à chaque étape.">From the opening to the closing of each position, you receive reporting at the frequency you choose, with full visibility at every step.</p></li>
       </ul>
       <input class="piste" type="range" min="0" max="100" step="any" value="0" aria-label="Scroll through the principles" data-fr-label="Faire défiler les principes">
     </section>
 
-    <section class="bloc nuit" id="team" aria-labelledby="t-team">
-      <div class="titre">
-        <h2 id="t-team" lang="fr" class="serif">Des regards différents.<br>Une même façon de faire équipe.</h2>
-        <div class="fleches"><button type="button" class="avant" aria-label="Previous portrait" data-fr-label="Portrait précédent"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 15l-5-5 5-5"/></svg></button><button type="button" class="apres" aria-label="Next portrait" data-fr-label="Portrait suivant"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 15l5-5-5-5"/></svg></button></div>
-        <p><a href="team.html" data-fr="Notre équipe">Our Team</a></p>
-      </div>
-      <ul class="equipe">
-        <li>
-          <img src="assets/equipe/george-pal.jpg" width="172" height="270" alt="George Pal" loading="lazy"><span class="pastille" lang="fr">Portrait d’équipe</span>
-          <a class="fiche" href="team.html#george-pal"><h3>George Pal</h3><p class="role" lang="fr">Associé &amp; Président du Conseil</p><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a>
-        </li>
-        <li>
-          <img src="assets/equipe/marcos-aguilera.jpg" width="204" height="204" alt="Marcos Aguilera" loading="lazy"><span class="pastille" lang="fr">Portrait d’équipe</span>
-          <a class="fiche" href="team.html#marcos-aguilera"><h3>Marcos Aguilera</h3><p class="role" lang="fr">Associé</p><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a>
-        </li>
-        <li>
-          <img src="assets/equipe/rayan-houdrouge.jpg" width="800" height="800" alt="Rayan Houdrouge" loading="lazy"><span class="pastille" lang="fr">Portrait d’équipe</span>
-          <a class="fiche" href="team.html#rayan-houdrouge"><h3>Rayan Houdrouge</h3><p class="role" lang="fr">Membre du conseil d’administration</p><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a>
-        </li>
-        <li>
-          <img src="assets/equipe/brouk-nikodimos.jpg" width="640" height="800" alt="Brouk Menassie Nikodimos" loading="lazy"><span class="pastille" lang="fr">Portrait d’équipe</span>
-          <a class="fiche" href="team.html#brouk-nikodimos"><h3>Brouk Menassie Nikodimos</h3><p class="role" lang="fr">Associé</p><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a>
-        </li>
-        <li>
-          <img src="assets/equipe/jaume-sabater.jpg" width="400" height="400" alt="Jaume Sabater Martos" loading="lazy"><span class="pastille" lang="fr">Portrait d’équipe</span>
-          <a class="fiche" href="team.html#jaume-sabater"><h3>Jaume Sabater Martos</h3><p class="role" lang="fr">Associé</p><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a>
-        </li>
-        <li>
-          <img src="assets/equipe/dmitrii-trofimov.jpg" width="450" height="450" alt="Dmitrii Trofimov" loading="lazy"><span class="pastille" lang="fr">Portrait d’équipe</span>
-          <a class="fiche" href="team.html#dmitrii-trofimov"><h3>Dmitrii Trofimov</h3><p class="role" lang="fr">Directeur</p><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a>
-        </li>
-      </ul>
+    <section class="bloc nuit alliance" id="team" aria-labelledby="t-team">
+      <p class="phrase" data-fr="Notre équipe">Our Team</p>
+      <h2 id="t-team" lang="fr" class="serif leger">Des regards différents.<br>Une même façon de faire équipe.</h2>
+      <figure role="img" aria-label="Two people in profile, face to face, drawn in points of light" data-fr-label="Deux personnes de profil, face à face, dessinées en points de lumière"><img src="assets/profils.webp" width="1840" height="1716" alt="" loading="lazy"></figure>
+      <a class="btn" href="team.html" lang="fr">Découvrir</a>
     </section>
 
-    <section class="bloc" id="activities" aria-labelledby="t-activities">
-      <h2 id="t-activities"><span class="fort" data-fr="Six manières de">Six ways we</span><br><span class="serif" data-fr="gérer votre patrimoine">manage your wealth</span></h2>
-      <a class="lien vers" href="activities.html" data-fr="Voir toutes les prestations">See all activities</a>
-      <ul class="acces">
-        <li><a class="carte" href="activities.html#discretionary"><h3 data-fr="Gestion discrétionnaire">Discretionary management</h3><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a></li>
-        <li><a class="carte" href="activities.html#advisory"><h3 data-fr="Mandat conseil">Advisory mandate</h3><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a></li>
-        <li><a class="carte" href="activities.html#personalised"><h3 data-fr="Mandat personnalisé">Personalised mandate</h3><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a></li>
-        <li><a class="carte" href="activities.html#funds"><h3 data-fr="Gestion de fonds d’investissement">Investment fund management</h3><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a></li>
-        <li><a class="carte" href="activities.html#private-markets"><h3 data-fr="Marchés privés">Private markets</h3><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a></li>
-        <li><a class="carte" href="activities.html#network"><h3 data-fr="Réseau &amp; services de conseil">Network &amp; advisory services</h3><span class="bouton"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.833 14.167l8.334-8.334"/><path d="M6.667 5.833h7.5v7.5"/></svg></span></a></li>
+    <section class="bloc prestations defile" id="activities" aria-labelledby="t-activities">
+      <h2 id="t-activities" data-fr="Nous gérons votre patrimoine">We manage your wealth</h2>
+      <ul class="lignes serif leger">
+        <li><a href="activities.html#discretionary"><span data-fr="Gestion discrétionnaire">Discretionary management</span></a></li>
+        <li><a href="activities.html#advisory"><span data-fr="Mandat conseil">Advisory mandate</span></a></li>
+        <li><a href="activities.html#personalised"><span data-fr="Mandat personnalisé">Personalised mandate</span></a></li>
+        <li><a href="activities.html#private-markets"><span data-fr="Marchés privés">Private markets</span></a></li>
+        <li><a href="activities.html#funds"><span data-fr="Gestion de fonds d’investissement">Investment fund management</span></a></li>
+        <li><a href="activities.html#network"><span data-fr="Réseau &amp; services de conseil">Network &amp; advisory services</span></a></li>
       </ul>
     </section>
   </main>
 
-  <footer class="pied nuit">
-    <img class="points" src="assets/nuit.webp" width="2000" height="917" loading="lazy" alt="">
+  <footer class="pied texture nuit">
+    <div class="relief" aria-hidden="true"><img src="assets/relief.webp" width="1411" height="1200" loading="lazy" alt=""></div>
     <div class="bloc">
       <p class="grande"><span data-fr="Un partenaire indépendant,">An independent partner,</span><br><span class="sourd" data-fr="libre d’agir entièrement dans votre intérêt">free to act entirely in your interest</span></p>
-      <a class="btn" href="contact.html" data-fr="Nous contacter">Contact us</a>
       <ul><li><a href="business.html" data-fr="Activité">Business</a></li><li><a href="activities.html" data-fr="Prestations">Activities</a></li><li><a href="platform.html" data-fr="Plateforme">Platform</a></li></ul>
       <ul><li><a href="team.html" data-fr="Équipe">Team</a></li><li><a href="business.html#partners" data-fr="Partenaires">Partners</a></li><li><a href="regulatory.html" data-fr="Réglementation">Regulatory</a></li></ul>
       <address><span>Rue Verdaine 11</span><br><span data-fr="1204 Genève">1204 Geneva</span><br><span data-fr="Suisse">Switzerland</span></address>
@@ -165,5 +137,7 @@
   <script type="module" src="scene.js"></script>
   <script type="module" src="accueil.js"></script>
   <script type="module" src="mouvement.js"></script>
+  <script type="module" src="alliance.js"></script>
+  <script type="module" src="herbe.js"></script>
 </body>
 </html>
